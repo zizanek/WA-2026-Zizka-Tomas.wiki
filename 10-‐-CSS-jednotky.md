@@ -4,14 +4,14 @@ Jednotka **`fr`** (fractional unit – zlomková jednotka) je specifický rozmě
 
 ---
 
-## 💡 Hlavní výhody
-* **Automatický výpočet:** Nemusíte počítat procenta (`%`).
+## Hlavní výhody
+* **Automatický výpočet:** Nemusíme počítat procenta (`%`).
 * **Respektuje mezery:** Automaticky odečítá šířku definovanou v `gap`.
 * **Flexibilita:** Skvěle spolupracuje s fixními jednotkami (px, rem).
 
 ---
 
-## 🛠️ Příklady použití
+## Příklady použití
 
 ### 1. Rovnoměrné rozdělení (Sloupce 1:1:1)
 Tento zápis vytvoří tři stejně široké sloupce.
