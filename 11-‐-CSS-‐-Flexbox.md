@@ -4,4 +4,5 @@ Flexbox je moderní způsob rozvržení prvků v CSS, který umožňuje automati
 
 Odkazy:
 - https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+- https://www.w3schools.com/css/css3_flexbox.asp
 - https://www.vzhurudolu.cz/prirucka/css-flexbox
