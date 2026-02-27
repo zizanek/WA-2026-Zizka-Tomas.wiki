@@ -53,6 +53,8 @@ Poznámka: V ostrém provozu se Tailwind instaluje přes nástroj npm, který v�
 - [Tailwind - playground](https://play.tailwindcss.com/)
 - [tailwind-cheat-sheet](https://nerdcave.com/tailwind-cheat-sheet)
 - [Tailwind - Responsive design](https://tailwindcss.com/docs/responsive-design)
+- [Tailwind - Colors](https://tailwindcss.com/docs/colors)
+
 
 
 
