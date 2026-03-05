@@ -1,7 +1,7 @@
 ### Struktura projektu:
 
 ``` 
-/03-php-projekt
+/BooksApp
 │── /app
 │   │── /controllers
 │   │   │── BookController.php
