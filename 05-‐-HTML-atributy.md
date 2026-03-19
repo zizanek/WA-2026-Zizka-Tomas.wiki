@@ -18,7 +18,7 @@ Níže jsou uvedeny základní HTML atributy, které se často používají při
 ### `<input>`
 - `type` – určuje typ vstupu (např. `text`, `number`)
 - `id` – unikátní identifikátor prvku (propojení s `<label>`)
-- `name` – název pole, pod kterým se odesílá na server (důležité pro PHP)
+- `name` – název pole, pod kterým se na server odesílá jeho hodnota (důležité pro PHP) - např. `$_POST['title']`
 - `required` – pole je povinné (HTML validace na straně klienta)
 
 ### `<button>`
