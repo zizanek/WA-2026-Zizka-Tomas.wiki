@@ -32,7 +32,7 @@ Níže jsou uvedeny základní HTML atributy, které se často používají při
 <form action="" method="post">
     <input type="text" id="title" name="title" required>
 </form>
-
+```
 
 ## Poznámky
 
