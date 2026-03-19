@@ -68,6 +68,9 @@ Níže jsou uvedeny základní HTML atributy, které se často používají při
 ### `<form>` (další)
 - `autocomplete` – zapnutí/vypnutí našeptávání (`on` / `off`)
 - `novalidate` – vypnutí HTML validace
+- `enctype` – typ kódování dat při odesílání formuláře:
+  - `application/x-www-form-urlencoded` (výchozí)
+  - `multipart/form-data` → nutné pro upload souborů (`<input type="file">`)
 
 ### `<button>` / `<input type="submit">`
 - `disabled` – tlačítko nelze použít
