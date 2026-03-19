@@ -32,3 +32,10 @@ Níže jsou uvedeny základní HTML atributy, které se často používají při
 <form action="" method="post">
     <input type="text" id="title" name="title" required>
 </form>
+
+
+## Poznámky
+
+- Atribut `name` je klíčový pro backend (bez něj data nepřijdou do PHP).
+- Atribut `id` slouží hlavně pro frontend (label, JS, CSS).
+- Atribut `required` je pouze klientská validace – vždy je nutné validovat i na serveru.
