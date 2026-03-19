@@ -1,3 +1,7 @@
+# HTML atributy
+HTML atributy jsou vlastnosti elementů, které upřesňují jejich chování, vzhled nebo způsob zpracování dat. Zapisují se přímo do otevírací značky HTML tagu.
+
+
 ## Nejčastější HTML atributy pro formuláře
 
 Níže jsou uvedeny základní HTML atributy, které se často používají při práci s formuláři:
