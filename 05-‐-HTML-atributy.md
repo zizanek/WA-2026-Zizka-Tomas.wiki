@@ -84,6 +84,10 @@ Níže jsou uvedeny základní HTML atributy, které se často používají při
 - `width` / `height` – rozměry
 
 
+### Poznámky
+- `disabled` prvky se **neodesílají** na server  
+- `readonly` se odesílá, ale nejde měnit  
+- `class` a `id` jsou klíčové pro CSS a JavaScript
 
 
 
