@@ -1,1 +1,30 @@
-aaa
+## Nejčastější HTML atributy pro formuláře
+
+Níže jsou uvedeny základní HTML atributy, které se často používají při práci s formuláři:
+
+### `<form>`
+- `action` – URL adresa, kam se odešlou data formuláře  
+- `method` – způsob odeslání dat:
+  - `GET` → data jsou v URL (např. vyhledávání)
+  - `POST` → data jsou v těle požadavku (běžné pro formuláře)
+
+### `<label>`
+- `for` – propojení s `id` konkrétního inputu (zlepšuje UX i přístupnost)
+
+### `<input>`
+- `type` – určuje typ vstupu (např. `text`, `number`)
+- `id` – unikátní identifikátor prvku (propojení s `<label>`)
+- `name` – název pole, pod kterým se odesílá na server (důležité pro PHP)
+- `required` – pole je povinné (HTML validace na straně klienta)
+
+### `<button>`
+- `type` – typ tlačítka (např. `submit` pro odeslání formuláře)
+
+---
+
+## Příklad z praxe
+
+```html
+<form action="" method="post">
+    <input type="text" id="title" name="title" required>
+</form>
