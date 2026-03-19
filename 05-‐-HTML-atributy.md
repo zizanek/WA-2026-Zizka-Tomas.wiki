@@ -9,8 +9,13 @@ Níže jsou uvedeny základní HTML atributy, které se často používají při
 ### `<form>`
 - `action` – URL adresa, kam se odešlou data formuláře  
 - `method` – způsob odeslání dat:
-  - `GET` → data jsou v URL (např. vyhledávání)
-  - `POST` → data jsou v těle požadavku (běžné pro formuláře)
+  - `GET` → data jsou viditelná v URL (např. vyhledávání)
+    -  `method="get"`
+    -  PHP: `$_GET`
+  - `POST` → data se posílají skrytě v requestu/těle požadavku (běžné pro formuláře)
+    - `method="post"`
+    - PHP: `$_POST`
+
 
 ### `<label>`
 - `for` – propojení s `id` konkrétního inputu (zlepšuje UX i přístupnost)
