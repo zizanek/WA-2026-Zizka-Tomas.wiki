@@ -135,3 +135,101 @@ $app = new App();
 ```
 
 ---
+
+
+---
+
+
+
+### `/core/App.php`
+#### Proč nestačí jen `index.php` a tvoří se třída `App`?
+
+Nabízí se otázka, proč veškerou logiku pro rozsekání URL adresy a volání kontrolerů nenapsat rovnou do hlavního souboru `index.php`. Důvodem je základní programátorské pravidlo zvané **Single Responsibility** (jedna zodpovědnost pro každý soubor/třídu):
+
+* **`index.php` (Startér):** Jeho úkolem je pouze "nastartovat" aplikaci. Zapíná zobrazování chyb, startuje *sessions* (přihlášení uživatele), načítá konfigurační soubory a na samém konci pouze řekne: *"Aplikace, spusť se."* Zůstává tak velmi krátký a přehledný.
+* **`core/App.php` (Mozek routování):** Jeho jediným úkolem je vzít URL adresu, pochopit ji a zavolat správný kód. Jde o samostatný nástroj (třídu), který se soustředí čistě na směrování (routing). 
+
+Kdyby se vše psalo do `index.php`, vznikl by z něj obrovský a nepřehledný soubor, ve kterém by se míchalo nastavování serveru s logikou aplikace. Oddělením do `App.php` se udržuje čistá a profesionální struktura.
+
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
+
+### `cesta k souboru`
+```php
+
+```
+
+---
