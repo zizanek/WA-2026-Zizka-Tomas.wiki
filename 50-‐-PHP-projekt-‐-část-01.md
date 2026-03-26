@@ -50,7 +50,7 @@
 
 ## Routování (Routing)
 
-## Proč vůbec řešit routování (směrování)?
+### Proč vůbec řešit routování (směrování)?
 
 V úplných začátcích tvorby webů se často používá přístup, kdy každá stránka odpovídá jednomu konkrétnímu fyzickému souboru. Pro seznam knih se vytvoří `knihy.php`, pro přidání knihy `pridat.php` a uživatelé k nim přistupují napřímo (např. `mujweb.cz/pridat.php`). 
 
@@ -273,9 +273,41 @@ _(Poznámka pro vývoj na localhostu bez `.htaccess`: Odkazy v navigaci aktuáln
 ```
 
 ---
+---
 
-### `cesta k souboru`
+## Implementace dynamické základní adresy (BASE_URL)
+
+- Aby byla aplikace plně přenositelná a odkazy fungovaly bez ohledu na to, do jaké složky se projekt na serveru (nebo lokálním disku) umístí, je vhodné zavést dynamické zjišťování základní adresy.
+- Nejlepším místem pro tuto definici je soubor `public/index.php`, jelikož slouží jako hlavní rozcestník, přes který prochází veškerý provoz aplikace.
+
+### Úprava souboru `public/index.php`
+- Na začátek souboru, hned pod nastavení zobrazení chyb, se přidá kód pro výpočet a definici konstanty `BASE_URL`:
 ```php
+// Dynamické zjištění základní adresy aplikace
+// Vypočítá absolutní cestu ke složce, ve které běží tento index.php
+$baseDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
+define('BASE_URL', $baseDir);
+```
+- Celý kód soubor `public/index.php`
+```php
+<?php
+
+// Pro účely výuky a ladění na lokálním serveru (např. XAMPP) 
+// je vhodné zapnout kompletní zobrazování chyb.
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+// Dynamické zjištění základní adresy aplikace
+// Vypočítá absolutní cestu ke složce, ve které běží tento index.php
+$baseDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
+define('BASE_URL', $baseDir);
+
+// Načtení třídy routeru, která se postará o zpracování URL
+require_once '../core/App.php';
+
+// Inicializace aplikace a spuštění procesu routování
+$app = new App();
 
 ```
 
