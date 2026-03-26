@@ -151,6 +151,8 @@ Nabízí se otázka, proč veškerou logiku pro rozsekání URL adresy a volán�
 
 Kdyby se vše psalo do `index.php`, vznikl by z něj obrovský a nepřehledný soubor, ve kterém by se míchalo nastavování serveru s logikou aplikace. Oddělením do `App.php` se udržuje čistá a profesionální struktura.
 
+Tento soubor je umístěn ve složce `core/` a obsahuje logiku, která z URL adresy `kontroler/metoda/parametr` vybere správný soubor a spustí ho.
+
 ```php
 
 ```
