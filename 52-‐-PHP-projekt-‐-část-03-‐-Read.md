@@ -93,7 +93,7 @@ Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny
     </main>
 ```
 
-#### Ochrana proti XSS při výpisu dat
+#### Ochrana proti XSS (Cross-site scripting) při výpisu dat
 - Je důležité si všimnout, že při každém vypisování hodnot z databáze do HTML (např. `<?= htmlspecialchars($book['title']) ?>`) se používá funkce `htmlspecialchars()`.
 - I když se data čistila už při ukládání, je to základní bezpečnostní standard, který zaručí, že se do stránky nechtěně nevloží žádný spustitelný HTML nebo JavaScript kód.
 
