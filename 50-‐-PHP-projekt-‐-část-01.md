@@ -125,17 +125,22 @@ Toto je hlavní vstupní bod celé aplikace. Slouží vlastně jen k nastavení 
 Tento soubor představuje takzvaný Front Controller – hlavní vstupní bod aplikace. Veškeré požadavky přesměrované pomocí .htaccess končí právě zde, odkud se následně spouští samotný router.
 
 ```php
+<?php
 
+// Pro účely výuky a ladění na lokálním serveru (např. XAMPP) 
+// je vhodné zapnout kompletní zobrazování chyb.
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
+// Načtení třídy routeru, která se postará o zpracování URL
+require_once '../core/App.php';
 
+// Inicializace aplikace a spuštění procesu routování
+$app = new App();
 ```
 
 ---
-
-
----
-
-
 
 ### Základní Router (`/core/App.php`)
 #### Proč nestačí jen `index.php` a tvoří se třída `App`?
@@ -208,7 +213,19 @@ class App {
 - Zpočátku bude obsahovat pouze jedinou metodu `index()`. Tu náš router (`App.php`) volá jako výchozí v případě, že uživatel v URL adrese nespecifikuje žádnou konkrétní akci (tedy přistoupí přímo na základní adresu aplikace).
 
 ```php
+<?php
 
+class BookController {
+
+    // 0. Výchozí metoda pro zobrazení úvodní stránky
+    public function index() {
+        // V dalších krocích se zde přidá komunikace s Modelem pro získání dat z databáze
+        // (např. načtení všech uložených knih)
+        
+        // Nyní se pouze načte (vloží) připravený soubor s HTML strukturou
+        require_once '../app/views/books/books_list.php';
+    }
+}
 ```
 
 ---
@@ -220,7 +237,39 @@ class App {
 _(Poznámka pro vývoj na localhostu bez `.htaccess`: Odkazy v navigaci aktuálně směřují přímo na `index.php` s parametrem `url`)._
 
 ```html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <title>Knihovna - Seznam knih</title>
+</head>
+<body>
+    <header>
+        <h1>Aplikace Knihovna</h1>
+        
+        <nav>
+            <ul>
+                <!-- Poznámka: do odkazu href se musí dát reálná absolutní/úplná cesta k souboru index.php -->
+                <li><a href="/BooksAppSkA/public/index.php">Seznam knih (Domů)</a></li>
+                <li><a href="/BooksAppSkA/public/index.php?url=book/create">Přidat novou knihu</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main>
+        <h2>Dostupné knihy</h2>
+        
+        <p>Zde se brzy objeví seznam knih načtený z databáze.</p>
+        
+        </main>
+
+    <footer>
+        <p>&copy; WA 2026 - Výukový projekt</p>
+    </footer>
+</body>
+</html>
 ```
 
 ---
