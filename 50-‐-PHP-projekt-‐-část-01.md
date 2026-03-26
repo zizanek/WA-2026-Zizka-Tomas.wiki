@@ -311,11 +311,19 @@ $app = new App();
 
 ```
 
----
+### Použití v aplikaci
+- Od tohoto okamžiku je konstanta `BASE_URL` globálně dostupná. Kdykoliv je potřeba v HTML šabloně vytvořit odkaz na jinou stránku nebo odeslat formulář, stačí tuto konstantu vypsat na začátek atributu `href` nebo `action`.
+
+**Příklad použití v navigaci (app/views/books/books_list.php):**
 
 ### `cesta k souboru`
-```php
-
+```html
+<nav>
+    <ul>
+        <li><a href="<?= BASE_URL ?>/index.php">Seznam knih (Domů)</a></li>
+        <li><a href="<?= BASE_URL ?>/index.php?url=book/create">Přidat novou knihu</a></li>
+    </ul>
+</nav>
 ```
 
 ---
