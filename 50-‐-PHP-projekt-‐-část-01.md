@@ -203,6 +203,27 @@ class App {
     }
 }
 ```
+---
+## Jak ověřit, že routování správně funguje?
+
+Než se přistoupí k tvorbě modelu a reálnému ukládání do databáze, je klíčové si potvrdit, že aktuální mechanismus pro směrování (routing) a propojení s kontrolerem pracuje bez chyb.
+
+Ověření lze provést ve dvou navazujících krocích přímo ve webovém prohlížeči.
+
+### Krok 1: Test zobrazení formuláře (metoda `create`)
+
+1. Spustí se webový prohlížeč.
+2. Do adresního řádku se zadá adresa: `http://localhost/BooksAppSkA/book/create` *(Název složky `BooksAppSkA` je případně nutné upravit podle reálného pojmenování projektu v XAMPPu)*.
+3. **Očekávaný výsledek:** Na obrazovce se musí zobrazit HTML formulář pro přidání knihy (načtený ze souboru `app/views/books/book_create.php`). 
+4. **Co to znamená:** Pokud se formulář v pořádku načte, je to důkaz, že oba `.htaccess` soubory správně přesměrovávají provoz, `index.php` úspěšně startuje aplikaci, `App.php` správně rozsekal URL adresu a `BookController.php` úspěšně spustil metodu `create()`.
+
+### Krok 2: Test odeslání dat (metoda `store`)
+
+1. Ve zobrazeném formuláři se vyplní libovolná cvičná data (například název knihy a jméno autora).
+2. Klikne se na tlačítko pro odeslání formuláře (uložení knihy).
+3. **Očekávaný výsledek:** Prohlížeč data odešle na adresu `/book/store` (jak bylo nastaveno v atributu `action` u formuláře). Kontroler `BookController.php` požadavek zachytí ve své metodě `store()`.
+4. V adresním řádku prohlížeče by se následně měla objevit adresa `http://localhost/BooksAppSkA/public/` (nebo zkráceně `http://localhost/BooksAppSkA/`). 
+5. **Důležitá poznámka:** Jelikož zatím neexistuje metoda `index()` pro zobrazení hlavní stránky (seznamu knih), může po tomto přesměrování vyskočit chybová hláška o neexistující metodě nebo se zobrazí zcela prázdná stránka. To je v této fázi vývoje naprosto v pořádku. Hlavním indikátorem úspěšného testu je samotná změna URL adresy po odeslání formuláře.
 
 ---
 
