@@ -141,7 +141,7 @@ $app = new App();
 
 
 
-### `/core/App.php`
+### Základní Router (`/core/App.php`)
 #### Proč nestačí jen `index.php` a tvoří se třída `App`?
 
 Nabízí se otázka, proč veškerou logiku pro rozsekání URL adresy a volání kontrolerů nenapsat rovnou do hlavního souboru `index.php`. Důvodem je základní programátorské pravidlo zvané **Single Responsibility** (jedna zodpovědnost pro každý soubor/třídu):
