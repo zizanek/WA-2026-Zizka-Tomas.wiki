@@ -81,7 +81,11 @@
 ---
 
 
+
 ### `public/index.php`
+
+Toto je hlavní vstupní bod celé aplikace. Slouží vlastně jen k nastavení prostředí a nastartování routeru.
+
 ```php
 <?php
 
