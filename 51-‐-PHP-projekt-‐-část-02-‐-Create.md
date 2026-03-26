@@ -147,7 +147,7 @@ class BookController {
                 $this->addSuccessMessage('Kniha byla úspěšně uložena do databáze.');
                 
                 // Po úspěšném uložení následuje přesměrování (např. zpět na úvodní stránku)
-                header('Location: /BooksAppSkA/public/');
+                header('Location: ' . BASE_URL . '/index.php');
                 exit;
             } else {
                 // Vyvolání červené notifikace pro kritické chyby, pokud uložení selže
