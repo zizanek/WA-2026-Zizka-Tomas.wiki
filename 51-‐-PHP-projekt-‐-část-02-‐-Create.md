@@ -105,6 +105,13 @@ class Database {
 - Tento soubor se vytváří ve složce `app/controllers/`.
 
 ####  Zpracování formuláře a uložení do databáze (`BookController::store`)
+- Jakmile je připraven model `Book` a zajištěno připojení k databázi, je možné dokončit metodu `store()` v souboru `app/controllers/BookController.php`.
+- V této zjednodušené fázi se metoda zaměřuje na dva hlavní úkoly:
+  - 1. Přijmout a vyčistit textová a číselná data z formuláře (ochrana před škodlivým kódem).
+  - 2. Vytvořit instanci databáze a modelu, a následně odeslat data k uložení.
+
+*(Poznámka: Zpracování souborů a nahrávání obrázků bude přidáno v pozdější fázi, aktuálně se do databáze ukládá prázdné pole).*
+
 
 ```php
 <?php
