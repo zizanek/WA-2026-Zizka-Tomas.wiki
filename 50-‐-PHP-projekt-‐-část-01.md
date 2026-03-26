@@ -125,7 +125,7 @@ Toto je hlavní vstupní bod celé aplikace. Slouží vlastně jen k nastavení 
 Tento soubor představuje takzvaný Front Controller – hlavní vstupní bod aplikace. Veškeré požadavky přesměrované pomocí .htaccess končí právě zde, odkud se následně spouští samotný router.
 
 ```php
-<?php
+
 
 
 ```
