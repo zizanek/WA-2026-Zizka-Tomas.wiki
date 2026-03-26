@@ -210,10 +210,20 @@ class App {
 }
 ```
 
+---
+
+### Vytvoření základního kontroleru: `BookController.php`
+- Aby bylo možné otestovat, že směrování (routing) funguje správně, je potřeba vytvořit první kontroler. Ten se postará o zobrazení hlavní stránky (v našem případě seznamu knih, navigaci, ...).
+- Tento soubor se vytvoří ve složce `app/controllers/` pod názvem `BookController.php`.
+- Zpočátku bude obsahovat pouze jedinou metodu `index()`. Tu náš router (`App.php`) volá jako výchozí v případě, že uživatel v URL adrese nespecifikuje žádnou konkrétní akci (tedy přistoupí přímo na základní adresu aplikace).
+
+```php
+
+```
 
 ---
 
-### Vytvoření pohledu `app/views/books/books_list.php`
+### Vytvoření pohledu `books_list.php`
 - Vytvoříme nový soubor app/views/books/books_list.php.
 - Tento soubor bude obsahovat základní kostru stránky, navigační menu a připravené místo pro budoucí výpis knih.
 
