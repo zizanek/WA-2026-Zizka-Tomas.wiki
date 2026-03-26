@@ -2,11 +2,11 @@
 ### blok pro načtení souboru do formuláře
 ```html
 <div>
-    <label class="block text-sm font-medium text-gray-700 mb-2">Obrázky (můžete nahrát více)</label>
-    <label class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-gray-300 rounded-2xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50 transition">
-    <span class="text-gray-600 font-medium">Klikni pro výběr souborů</span>
-    <span class="text-sm text-gray-400 mt-1">JPG / PNG / WebP – více souborů najednou</span>
-    <input type="file" id="images" name="images[]" multiple accept="image/*" class="hidden">
+    <label>Obrázky (můžete nahrát více)</label>
+    <label>
+        <span>Klikni pro výběr souborů</span>
+        <span>JPG / PNG / WebP – více souborů najednou</span>
+        <input type="file" id="images" name="images[]" multiple accept="image/*" class="hidden">
     </label>
 </div>
 ```
