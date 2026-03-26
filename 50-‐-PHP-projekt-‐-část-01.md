@@ -79,6 +79,9 @@ Lze si to představit jako práci recepčního ve velké administrativní budov�
 ---
 
 ### `.htaccess`
+
+**!!! Toto zatím nebudeme aplikovat**
+
 ```apache
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -94,6 +97,9 @@ Lze si to představit jako práci recepčního ve velké administrativní budov�
 ---
 
 ### `/public/.htaccess` Aplikační `.htaccess` (uvnitř složky `/public`)
+
+**!!! Toto zatím nebudeme aplikovat**
+
 ```apache
 <IfModule mod_rewrite.c>
     RewriteEngine On
