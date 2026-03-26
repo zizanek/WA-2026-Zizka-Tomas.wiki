@@ -171,7 +171,65 @@ $controller->createBook();
 
  
 ```php
+<?php
 
+class BookController {
+
+    // 1. Zobrazení formuláře pro přidání nové knihy
+    public function create() {
+        // Zde se pouze načte (vloží) připravený soubor s HTML formulářem
+        require_once '../app/views/books/book_create.php';
+    }
+
+    // 2. Zpracování dat odeslaných z formuláře
+    public function store() {
+        // Nejdříve je nutné ověřit, zda data skutečně přišla odesláním formuláře (metoda POST)
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            
+            // Získání a základní očištění odeslaných dat (ochrana proti XSS útokům)
+            $title = htmlspecialchars($_POST['title'] ?? '');
+            $author = htmlspecialchars($_POST['author'] ?? '');
+            // ... (zde by se načetla a zkontrolovala i další políčka z formuláře) ...
+
+            // Zde by v reálné aplikaci proběhlo volání Modelu pro uložení do databáze
+            // Například: $isSaved = Book::create($title, $author, ...);
+            
+            // Pro tuto ukázku budeme simulovat, že se uložení povedlo
+            $isSaved = true; 
+
+            if ($isSaved) {
+                // Vyvolání zelené notifikace pro úspěšné akce
+                $this->addSuccessMessage('Kniha byla úspěšně uložena do databáze.');
+                
+                // Po úspěšném uložení následuje přesměrování (např. zpět na úvodní stránku)
+                header('Location: /BooksAppSkA/public/');
+                exit;
+            } else {
+                // Vyvolání červené notifikace pro kritické chyby, pokud uložení selže
+                $this->addErrorMessage('Nastala chyba. Nepodařilo se uložit knihu do databáze.');
+            }
+        } else {
+            // Pokud by někdo zkusil přistoupit na URL /book/store napřímo bez odeslání formuláře
+            // Vyvolání žluté notifikace pro informativní zprávy
+            $this->addNoticeMessage('Pro přidání knihy je nutné odeslat formulář.');
+        }
+    }
+
+    // --- Pomocné metody pro systém notifikací ---
+    // (V reálném projektu by tyto metody ideálně ležely v hlavní nadřazené třídě Controller)
+
+    protected function addSuccessMessage($message) {
+        // Zde by byla logika pro uložení zelené zprávy o úspěchu (např. do $_SESSION)
+    }
+
+    protected function addNoticeMessage($message) {
+        // Zde by byla logika pro uložení žluté informativní zprávy (např. do $_SESSION)
+    }
+
+    protected function addErrorMessage($message) {
+        // Zde by byla logika pro uložení červené chybové zprávy (např. do $_SESSION)
+    }
+}
 ```
 
 
