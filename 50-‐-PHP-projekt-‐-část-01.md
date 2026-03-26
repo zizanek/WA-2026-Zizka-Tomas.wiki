@@ -76,6 +76,7 @@ Lze si to představit jako práci recepčního ve velké administrativní budov�
 4.  **Rozhodnutí:** Router si URL přečte a odvodí z ní pravidlo: *„První slovo 'book' znamená, že musím zavolat oddělení `BookController`. Druhé slovo 'create' znamená, že se tam má spustit proces `create()`.“*
 5.  **Vykonání:** Spustí se příslušná metoda v kontroleru, která následně zařídí zobrazení HTML formuláře.
 
+---
 
 ### `.htaccess`
 ```
