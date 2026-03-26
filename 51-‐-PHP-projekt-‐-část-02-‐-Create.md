@@ -105,7 +105,6 @@ class Database {
 - Tento soubor se vytváří ve složce `app/controllers/`.
 
 
- 
 ```php
 <?php
 
@@ -128,34 +127,56 @@ class BookController {
 
     // 2. Zpracování dat odeslaných z formuláře
     public function store() {
-        // Nejdříve je nutné ověřit, zda data skutečně přišla odesláním formuláře (metoda POST)
+        // Kontrola, zda byl formulář odeslán metodou POST
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
-            // Získání a základní očištění odeslaných dat (ochrana proti XSS útokům)
+            // 1. Získání a očištění textových dat (ochrana proti XSS)
             $title = htmlspecialchars($_POST['title'] ?? '');
             $author = htmlspecialchars($_POST['author'] ?? '');
-            // ... (zde by se načetla a zkontrolovala i další políčka z formuláře) ...
-
-            // Zde by v reálné aplikaci proběhlo volání Modelu pro uložení do databáze
-            // Například: $isSaved = Book::create($title, $author, ...);
+            $isbn = htmlspecialchars($_POST['isbn'] ?? '');
+            $category = htmlspecialchars($_POST['category'] ?? '');
+            $subcategory = htmlspecialchars($_POST['subcategory'] ?? '');
             
-            // Pro tuto ukázku budeme simulovat, že se uložení povedlo
-            $isSaved = true; 
+            // U číselných hodnot se provádí explicitní přetypování
+            $year = (int)($_POST['year'] ?? 0);
+            $price = (float)($_POST['price'] ?? 0);
+            
+            $link = htmlspecialchars($_POST['link'] ?? '');
+            $description = htmlspecialchars($_POST['description'] ?? '');
 
+            // Prozatímní zástupce pro obrázky (bude řešeno v budoucnu)
+            $uploadedImages = []; 
+
+            // 2. Komunikace s databází a modelem
+            require_once '../app/models/Database.php';
+            require_once '../app/models/Book.php';
+
+            // Vytvoření připojení k DB
+            $database = new Database();
+            $db = $database->getConnection();
+
+            // Vytvoření objektu knihy a volání metody pro uložení
+            $bookModel = new Book($db);
+            $isSaved = $bookModel->create(
+                $title, $author, $category, $subcategory, 
+                $year, $price, $isbn, $description, $link, $uploadedImages
+            );
+
+            // 3. Vyhodnocení výsledku a přesměrování
             if ($isSaved) {
-                // Vyvolání zelené notifikace pro úspěšné akce
+                // Vyvolání zelené notifikace pro úspěšnou akci
                 $this->addSuccessMessage('Kniha byla úspěšně uložena do databáze.');
                 
-                // Po úspěšném uložení následuje přesměrování (např. zpět na úvodní stránku)
+                // Přesměrování zpět na hlavní stránku s využitím dynamické BASE_URL
                 header('Location: ' . BASE_URL . '/index.php');
                 exit;
             } else {
-                // Vyvolání červené notifikace pro kritické chyby, pokud uložení selže
+                // Vyvolání červené notifikace pro kritické selhání
                 $this->addErrorMessage('Nastala chyba. Nepodařilo se uložit knihu do databáze.');
             }
+            
         } else {
-            // Pokud by někdo zkusil přistoupit na URL /book/store napřímo bez odeslání formuláře
-            // Vyvolání žluté notifikace pro informativní zprávy
+            // Pokud je stránka navštívena napřímo bez odeslání dat, zobrazí se žlutá informativní zpráva
             $this->addNoticeMessage('Pro přidání knihy je nutné odeslat formulář.');
         }
     }
@@ -175,28 +196,10 @@ class BookController {
         // Zde by byla logika pro uložení červené chybové zprávy (např. do $_SESSION)
     }
 }
+
+
 ```
----
-## Jak ověřit, že routování správně funguje?
 
-Než se přistoupí k tvorbě modelu a reálnému ukládání do databáze, je klíčové si potvrdit, že aktuální mechanismus pro směrování (routing) a propojení s kontrolerem pracuje bez chyb.
-
-Ověření lze provést ve dvou navazujících krocích přímo ve webovém prohlížeči.
-
-### Krok 1: Test zobrazení formuláře (metoda `create`)
-
-1. Spustí se webový prohlížeč.
-2. Do adresního řádku se zadá adresa: `http://localhost/BooksAppSkA/book/create` *(Název složky `BooksAppSkA` je případně nutné upravit podle reálného pojmenování projektu v XAMPPu)*.
-3. **Očekávaný výsledek:** Na obrazovce se musí zobrazit HTML formulář pro přidání knihy (načtený ze souboru `app/views/books/book_create.php`). 
-4. **Co to znamená:** Pokud se formulář v pořádku načte, je to důkaz, že oba `.htaccess` soubory správně přesměrovávají provoz, `index.php` úspěšně startuje aplikaci, `App.php` správně rozsekal URL adresu a `BookController.php` úspěšně spustil metodu `create()`.
-
-### Krok 2: Test odeslání dat (metoda `store`)
-
-1. Ve zobrazeném formuláři se vyplní libovolná cvičná data (například název knihy a jméno autora).
-2. Klikne se na tlačítko pro odeslání formuláře (uložení knihy).
-3. **Očekávaný výsledek:** Prohlížeč data odešle na adresu `/book/store` (jak bylo nastaveno v atributu `action` u formuláře). Kontroler `BookController.php` požadavek zachytí ve své metodě `store()`.
-4. V adresním řádku prohlížeče by se následně měla objevit adresa `http://localhost/BooksAppSkA/public/` (nebo zkráceně `http://localhost/BooksAppSkA/`). 
-5. **Důležitá poznámka:** Jelikož zatím neexistuje metoda `index()` pro zobrazení hlavní stránky (seznamu knih), může po tomto přesměrování vyskočit chybová hláška o neexistující metodě nebo se zobrazí zcela prázdná stránka. To je v této fázi vývoje naprosto v pořádku. Hlavním indikátorem úspěšného testu je samotná změna URL adresy po odeslání formuláře.
 
 ---
 
