@@ -55,7 +55,7 @@
 
 ```
 
-### `soubor`
+### `public/index.php`
 ```php
 
 ```
