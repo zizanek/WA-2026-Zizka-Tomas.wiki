@@ -48,75 +48,42 @@
 
 ```
 
-### `soubor`
+### `.htaccess`
 ```php
-
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Přesměruje prázdný požadavek (např. localhost/BooksAppSkA/) do složky public/
+    RewriteRule ^$ public/ [L]
+    
+    # Všechny ostatní požadavky (např. localhost/BooksAppSkA/book/create) přesměruje do public/...
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
 ```
 
+---
+
+### `/public/.htaccess` Aplikační `.htaccess` (uvnitř složky `/public`)
+```php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Pokud soubor (např. obrázek, css) nebo složka fyzicky existuje, nic se nebude přesměrovávat
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Všechno ostatní se vezme a pošle do index.php do parametru "url"
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
 ```
+
+
+---
+
 
 ### `public/index.php`
 ```php
 
 ```
 
-
-```
-
-### `soubor`
-```php
-
-```
-
-
-
-```
-
-### `soubor`
-```php
-
-```
-
-
-
-```
-
-### `soubor`
-```php
-
-```
-
-
-
-```
-
-### `soubor`
-```php
-
-```
-
-
-```
-
-### `soubor`
-```php
-
-```
-
-
-```
-
-### `soubor`
-```php
-
-```
-
-
-```
-
-### `soubor`
-```php
-
-```
-
-
+---
