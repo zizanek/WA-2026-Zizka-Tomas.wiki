@@ -53,7 +53,7 @@ Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny
 ---
 
 ### Vykreslení dat v pohledu `books_list.php`
-- V HTML šabloně se využije PHP cyklus foreach, který projde pole $books položku po položce a pro každou z nich vygeneruje kus HTML kódu (například řádek tabulky).
+- V HTML šabloně se využije PHP cyklus `foreach`, který projde pole `$books` položku po položce a pro každou z nich vygeneruje kus HTML kódu (například řádek tabulky).
 - Zároveň se přidá podmínka, která uživatele upozorní, pokud je databáze zatím prázdná.
 - V souboru `app/views/books/books_list.php` se obsah tagu <main> nahradí tímto kódu:
 ```php
@@ -92,6 +92,10 @@ Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny
         <?php endif; ?>
     </main>
 ```
+
+#### Ochrana proti XSS při výpisu dat
+- Je důležité si všimnout, že při každém vypisování hodnot z databáze do HTML (např. `<?= htmlspecialchars($book['title']) ?>`) se používá funkce `htmlspecialchars()`.
+- I když se data čistila už při ukládání, je to základní bezpečnostní standard, který zaručí, že se do stránky nechtěně nevloží žádný spustitelný HTML nebo JavaScript kód.
 
 
 ---
