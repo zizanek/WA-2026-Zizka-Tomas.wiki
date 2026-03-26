@@ -104,6 +104,7 @@ class Database {
 - Kontroler slouží jako prostředník. Pro vytvoření nového záznamu potřebujeme dvě akce: jednu pro zobrazení samotného formuláře a druhou pro zpracování dat, jakmile uživatel formulář odešle.
 - Tento soubor se vytváří ve složce `app/controllers/`.
 
+####  Zpracování formuláře a uložení do databáze (`BookController::store`)
 
 ```php
 <?php
