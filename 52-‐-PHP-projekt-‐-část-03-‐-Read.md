@@ -29,7 +29,7 @@ Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny
 - Kontroler pro zobrazení úvodní stránky musí nyní navázat spojení s databází, vytvořit instanci modelu, zavolat novou metodu getAll() a výsledek uložit do proměnné.
 - Tato proměnná bude následně automaticky dostupná v načítaném HTML pohledu.
 
-- V souboru app/controllers/BookController.php se upraví metoda index takto:
+- V souboru `app/controllers/BookController.php` se upraví metoda index takto:
 ```php
     // 0. Výchozí metoda pro zobrazení úvodní stránky včetně seznamu knih
     public function index() {
@@ -52,9 +52,45 @@ Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny
 
 ---
 
-### `cesta k souboru`
+### Vykreslení dat v pohledu `books_list.php`
+- V HTML šabloně se využije PHP cyklus foreach, který projde pole $books položku po položce a pro každou z nich vygeneruje kus HTML kódu (například řádek tabulky).
+- Zároveň se přidá podmínka, která uživatele upozorní, pokud je databáze zatím prázdná.
+- V souboru `app/views/books/books_list.php` se obsah tagu <main> nahradí tímto kódu:
 ```php
-
+    <main>
+        <h2>Dostupné knihy</h2>
+        
+        <?php if (empty($books)): ?>
+            <p>V databázi se zatím nenachází žádné knihy.</p>
+        <?php else: ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Název knihy</th>
+                        <th>Autor</th>
+                        <th>Rok vydání</th>
+                        <th>Cena</th>
+                        <th>Akce</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($books as $book): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($book['id']) ?></td>
+                            <td><?= htmlspecialchars($book['title']) ?></td>
+                            <td><?= htmlspecialchars($book['author']) ?></td>
+                            <td><?= htmlspecialchars($book['year']) ?></td>
+                            <td><?= htmlspecialchars($book['price']) ?> Kč</td>
+                            <td>
+                                <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>">Detail</a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </main>
 ```
 
 
