@@ -1,4 +1,4 @@
-### Struktura projektu:
+## Struktura projektu:
 
 ``` 
 /BooksApp
@@ -47,6 +47,35 @@
 
 
 ```
+
+## Routování (Routing)
+
+## Proč vůbec řešit routování (směrování)?
+
+V úplných začátcích tvorby webů se často používá přístup, kdy každá stránka odpovídá jednomu konkrétnímu fyzickému souboru. Pro seznam knih se vytvoří `knihy.php`, pro přidání knihy `pridat.php` a uživatelé k nim přistupují napřímo (např. `mujweb.cz/pridat.php`). 
+
+S rostoucí aplikací se ale tento přístup stává nepřehledným a hůře udržovatelným. Moderní webové aplikace proto využívají **Routování** (neboli směrování) ve spojení s návrhovým vzorem MVC (Model-View-Controller).
+
+### Jaký je v tom rozdíl?
+
+Místo toho, aby uživatel otevíral konkrétní soubory, posílají se **veškeré požadavky na jediné místo** – do hlavního souboru `index.php` (takzvaný Front Controller). Tento soubor (za pomoci Routeru) následně zkontroluje zadanou URL adresu a podle ní se sám rozhodne, jaký kus kódu se má reálně spustit.
+
+### Hlavní výhody routování:
+
+* **Čisté a přehledné URL adresy:** Místo odkazů s parametry typu `index.php?sekce=knihy&akce=pridat` lze používat srozumitelné adresy typu `/book/create`. To je přívětivější pro uživatele i pro internetové vyhledávače (SEO).
+* **Jedno centrální vstupní místo:** Vzhledem k tomu, že každý požadavek prochází přes `index.php`, lze snadno na jednom jediném místě vyřešit startování *sessions*, připojení k databázi nebo kontrolu zabezpečení (např. plošné ověření, zda je uživatel vůbec přihlášený).
+* **Zvýšená bezpečnost:** Fyzické soubory s logikou aplikace (kontrolery, modely, přístupové údaje k databázi) leží v bezpečí, odděleně od veřejné části webu. Uživatel s nimi vůbec nepřijde do přímého styku.
+* **Oddělení logiky od vzhledu:** Kód je mnohem lépe strukturovaný a je snazší se v něm vyznat. 
+
+### Jak to funguje v praxi (princip recepce)
+
+Lze si to představit jako práci recepčního ve velké administrativní budově:
+1.  **Požadavek:** Z prohlížeče dorazí dotaz: *„Chci otevřít formulář pro novou knihu na adrese `/book/create`.“*
+2.  **Zachycení:** Skrytá pravidla (soubor `.htaccess`) tento požadavek zachytí a nasměrují k hlavnímu vstupu budovy – do souboru `index.php`.
+3.  **Recepce:** Zde úřaduje **Router** (naše třída `App.php`). Ten se podívá na požadovanou adresu.
+4.  **Rozhodnutí:** Router si URL přečte a odvodí z ní pravidlo: *„První slovo 'book' znamená, že musím zavolat oddělení `BookController`. Druhé slovo 'create' znamená, že se tam má spustit proces `create()`.“*
+5.  **Vykonání:** Spustí se příslušná metoda v kontroleru, která následně zařídí zobrazení HTML formuláře.
+
 
 ### `.htaccess`
 ```
