@@ -163,7 +163,13 @@ $controller->createBook();
 
 ---
 
-### `cesta k souboru`
+### Propojení s formulářem: `app/controllers/BookController.php`
+
+- Kontroler slouží jako prostředník. Pro vytvoření nového záznamu potřebujeme dvě akce: jednu pro zobrazení samotného formuláře a druhou pro zpracování dat, jakmile uživatel formulář odešle.
+- Tento soubor se vytváří ve složce `app/controllers/`.
+
+
+ 
 ```php
 
 ```
