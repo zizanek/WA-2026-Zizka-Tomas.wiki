@@ -28,6 +28,8 @@ Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny
 ### Úprava metody `index()` v `BookController.php` 
 - Kontroler pro zobrazení úvodní stránky musí nyní navázat spojení s databází, vytvořit instanci modelu, zavolat novou metodu getAll() a výsledek uložit do proměnné.
 - Tato proměnná bude následně automaticky dostupná v načítaném HTML pohledu.
+
+- V souboru app/controllers/BookController.php se upraví metoda index takto:
 ```php
 
 ```
