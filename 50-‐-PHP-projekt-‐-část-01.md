@@ -207,8 +207,13 @@ class App {
 
 ---
 
-### `cesta k souboru`
-```php
+### Vytvoření pohledu `app/views/books/books_list.php`
+- Vytvoříme nový soubor app/views/books/books_list.php.
+- Tento soubor bude obsahovat základní kostru stránky, navigační menu a připravené místo pro budoucí výpis knih.
+
+_(Poznámka pro vývoj na localhostu bez `.htaccess`: Odkazy v navigaci aktuálně směřují přímo na `index.php` s parametrem `url`)._
+
+```html
 
 ```
 
