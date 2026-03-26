@@ -46,7 +46,10 @@
 │── database.sql                       (Soubor s exportem struktury DB)
 
 
-
 ```
 
+### `soubor`
+```php
+
+```
 
