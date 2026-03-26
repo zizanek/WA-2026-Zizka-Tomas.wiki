@@ -31,7 +31,23 @@ Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny
 
 - V souboru app/controllers/BookController.php se upraví metoda index takto:
 ```php
+    // 0. Výchozí metoda pro zobrazení úvodní stránky včetně seznamu knih
+    public function index() {
+        // Načtení potřebných tříd
+        require_once '../app/models/Database.php';
+        require_once '../app/models/Book.php';
 
+        // Vytvoření připojení k databázi
+        $database = new Database();
+        $db = $database->getConnection();
+
+        // Inicializace modelu a získání dat
+        $bookModel = new Book($db);
+        $books = $bookModel->getAll(); // Proměnná $books nyní obsahuje pole všech knih
+        
+        // Načte se (vloží) připravený soubor s HTML strukturou
+        require_once '../app/views/books/books_list.php';
+    }
 ```
 
 ---
