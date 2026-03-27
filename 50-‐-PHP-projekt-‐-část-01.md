@@ -335,13 +335,13 @@ $app = new App();
 ### Proč je konstanta BASE_URL dostupná úplně všude?
 Skutečnost, že se hodnota definovaná v `index.php` dá bez problémů vypsat i hluboko v HTML šabloně (`books_list.php`), je dána dvěma hlavními mechanismy.
 
-### 1. Superglobální povaha konstant v PHP
+#### 1. Superglobální povaha konstant v PHP
 
 V jazyce PHP existuje obrovský rozdíl mezi běžnou proměnnou a konstantou.
 * **Běžná proměnná (např. `$baseDir`):** Žije pouze tam, kde byla vytvořena. Pokud se vytvoří vně funkce, uvnitř funkce o ní systém neví (musela by se předat jako parametr nebo použít slovo `global`).
 * **Konstanta zapsaná přes `define('NÁZEV', hodnota)`:** Stává se automaticky takzvaně **superglobální**. Jakmile ji PHP jednou zpracuje a uloží do paměti, je od toho zlomku vteřiny viditelná a přístupná naprosto všude – uvnitř jakékoliv třídy, metody, funkce nebo vloženého souboru, aniž by se musela kamkoliv složitě předávat.
 
-### 2. Architektura jednoho vstupního bodu (Front Controller)
+#### 2. Architektura jednoho vstupního bodu (Front Controller)
 
 Pro začátečníky je často matoucí, že aplikaci tvoří desítky různých souborů (`index.php`, `App.php`, `BookController.php`, `books_list.php`), a proto mají pocit, že každý soubor žije vlastním životem. **Tak to ale v MVC architektuře není.**
 
@@ -356,7 +356,7 @@ Díky našemu směrování (`.htaccess` nebo parametru `?url=`) se spustí **vž
 6. `BookController` pomocí `require_once` načte šablonu `book_create.php`.
 7. Šablona se začne vykreslovat a narazí na `<?= BASE_URL ?>`. Jelikož je celá tato kaskáda spuštěna v rámci jednoho jediného a nepřerušeného běhu `index.php`, PHP sáhne do paměti (do které si hodnotu uložilo ve 3. kroku) a vypíše ji.
 
-**Shrnutí:**
+#### Shrnutí:
 - Ačkoliv to pro programátora vypadá jako skákání mezi různými soubory, pro server je to jen jeden jediný dlouhý skript, který začal spuštěním `index.php` a skončil vygenerováním HTML na obrazovku. Co se definuje na začátku tohoto vlákna, to platí až do jeho úplného konce.
 - Díky tomuto principu (který využívají všechny velké frameworky jako Laravel nebo Symfony) můžeme do `index.php` umístit jakékoliv globální nastavení, a aplikace s ním bude umět bez problémů pracovat.
 
