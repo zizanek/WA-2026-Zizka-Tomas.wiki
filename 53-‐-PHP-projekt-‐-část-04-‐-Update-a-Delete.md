@@ -20,14 +20,24 @@ Aby mohl uživatel s konkrétní knihou pracovat, musí k tomu mít v uživatels
 
 Otevřeme soubor `app/views/books/books_list.php` a najdeme část, kde se pomocí cyklu `foreach` generují jednotlivé řádky tabulky. Buňku s odkazem na detail upravíme tak, aby obsahovala i odkazy na nové metody `edit` a `delete`, kterým do URL adresy připojíme ID konkrétní knihy.
 
+Zároveň u tlačítka pro mazání rovnou využijeme jednoduchý JavaScriptový trik (`onclick="return confirm(...)"`), který zabrání nechtěnému smazání kliknutím omylem.
 
 
 
+```html
+<td>
+    <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>">Detail</a>
+</td>
 
+<td>
+    <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>">Detail</a> | 
+    <a href="<?= BASE_URL ?>/index.php?url=book/edit/<?= $book['id'] ?>">Upravit</a> | 
+    <a href="<?= BASE_URL ?>/index.php?url=book/delete/<?= $book['id'] ?>" onclick="return confirm('Opravdu chcete tuto knihu smazat?')">Smazat</a>
+</td>
 
+```
 
-
-
+Když uživatel nyní klikne na tlačítko "Upravit" u knihy s ID 5, prohlížeč ho přesměruje na adresu `.../index.php?url=book/edit/5`. O odchycení tohoto požadavku se už postará náš router `App.php` a pošle ho do `BookControlleru`.
 
 ### Úprava souboru `Book.php`
 - XXXX
