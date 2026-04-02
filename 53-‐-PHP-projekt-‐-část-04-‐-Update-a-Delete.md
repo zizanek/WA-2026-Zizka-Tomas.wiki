@@ -39,6 +39,36 @@ Zároveň u tlačítka pro mazání rovnou využijeme jednoduchý JavaScriptový
 
 Když uživatel nyní klikne na tlačítko "Upravit" u knihy s ID 5, prohlížeč ho přesměruje na adresu `.../index.php?url=book/edit/5`. O odchycení tohoto požadavku se už postará náš router `App.php` a pošle ho do `BookControlleru`.
 
+---
+
+### Rozšíření modelu `Book.php` pro editaci a mazání
+Abychom mohli záznamy upravovat a mazat, musíme náš model naučit komunikovat s databází pomocí dalších SQL příkazů (`SELECT` s podmínkou, `UPDATE` a `DELETE`). 
+
+Do souboru `app/models/Book.php` přidáme do třídy `Book` následující tři nové metody:
+
+#### Metoda pro získání jedné konkrétní knihy (`getById`)
+
+Pro úpravu knihy musíme uživateli zobrazit formulář, ve kterém už budou předvyplněná aktuální data. K tomu potřebujeme metodu, která podle předaného ID najde v databázi přesně jeden záznam.
+
+```php
+    // Získání jedné konkrétní knihy podle jejího ID
+    public function getById($id) {
+        $sql = "SELECT * FROM books WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        
+        // Používá se fetch() místo fetchAll(), protože očekáváme maximálně jeden výsledek.
+        // Vrátí asociativní pole s daty knihy, nebo false, pokud kniha neexistuje.
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+```
+
+
+
+
+
+---
+
 ### Úprava souboru `Book.php`
 - XXXX
 - XXXX
