@@ -212,7 +212,7 @@ Do souboru `app/controllers/BookController.php` přidáme metodu `delete`:
 
 ```
 
-Po tomto kroku bude mazání záznamů již funkční.
+Díky této metodě je mazání plně funkční (můžeme to případně hned vyzkoušet). 
 
 **TO-DO: (Poznámka pro pokročilejší rozvoj: _Pokud bude aplikace nahrávat a ukládat obrázky na server, právě v této metodě by se před samotným smazáním záznamu z databáze musel přidat kód, který fyzicky smaže i soubor obrázku ze složky public/images/)_.**
 
