@@ -12,6 +12,22 @@ Aby bylo možné záznam upravit (případně smazat), je opět nutné zapojit v
     * Druhá metoda (`update`) zachytí odeslaný formulář s upravenými daty a nařídí Modelu jejich uložení.
 * **View (Pohled):** Vykreslí HTML formulář (často se recykluje ten pro přidávání), do kterého se ale do atributů `value` **předvyplní** aktuální data z databáze, aby je uživatel mohl pohodlně přepsat.
 
+---
+
+### Krok 1: Přidání tlačítek pro editaci a mazání do výpisu knih
+
+Aby mohl uživatel s konkrétní knihou pracovat, musí k tomu mít v uživatelském rozhraní nástroje. Nejlepším místem je sloupec "Akce" v naší tabulce. 
+
+Otevřeme soubor `app/views/books/books_list.php` a najdeme část, kde se pomocí cyklu `foreach` generují jednotlivé řádky tabulky. Buňku s odkazem na detail upravíme tak, aby obsahovala i odkazy na nové metody `edit` a `delete`, kterým do URL adresy připojíme ID konkrétní knihy.
+
+
+
+
+
+
+
+
+
 
 ### Úprava souboru `Book.php`
 - XXXX
