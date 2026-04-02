@@ -129,7 +129,7 @@ Aby odkaz pro smazání v tabulce fungoval, musíme v kontroleru vytvořit metod
 Do souboru `app/controllers/BookController.php` přidáme metodu `delete`:
 
 ```php
-// 4. Smazání existující knihy
+    // 3. Smazání existující knihy
     public function delete($id = null) {
         // Kontrola, zda bylo v URL předáno ID
         if (!$id) {
@@ -177,7 +177,7 @@ Jakmile máme v modelu připravenou metodu `getById()`, musíme vytvořit v kont
 Do souboru `app/controllers/BookController.php` přidáme novou metodu `edit`. Všimněte si, že tato metoda přijímá parametr `$id`, který jí router (`App.php`) automaticky předá přímo z URL adresy (např. při volání `.../book/edit/5` bude `$id` rovno `5`).
 
 ```php
-    // 3. Zobrazení formuláře pro úpravu existující knihy
+    // 4. Zobrazení formuláře pro úpravu existující knihy
     public function edit($id = null) {
         // Kontrola, zda bylo v URL vůbec předáno nějaké ID
         if (!$id) {
@@ -309,6 +309,20 @@ Zde je kód pro soubor `book_edit.php`:
 </body>
 </html>
 ```
+
+### Krok 6: Zpracování upravených dat (`BookController::update`)
+
+Když uživatel ve formuláři `book_edit.php` klikne na tlačítko "Uložit změny do DB", data se odešlou metodou POST na adresu `.../book/update/5`. 
+
+Kontroler nyní musí tento požadavek zachytit, přijmout ID (v našem příkladu 5), vyčistit odeslaná data (ochrana proti XSS) a předat je modelu, který zajistí samotný přepis v databázi.
+
+Do souboru `app/controllers/BookController.php` přidáme metodu `update`:
+
+```php
+
+```
+
+
 
 ---
 
