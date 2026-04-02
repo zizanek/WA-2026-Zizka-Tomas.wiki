@@ -122,54 +122,7 @@ Pro smazání knihy stačí znát pouze její `ID`. Odesláním dotazu `DELETE` 
 Model je tímto kompletně připraven zvládnout celou sadu CRUD operací.
 
 ---
-
-### Krok 3: Logika editace v `BookController.php` (Metoda `edit`)
-
-Jakmile máme v modelu připravenou metodu `getById()`, musíme vytvořit v kontroleru akci, která tuto metodu zavolá a získá data pro konkrétní knihu. Tato data následně předá do HTML šablony (pohledu), aby se mohla předvyplnit do formuláře.
-
-Do souboru `app/controllers/BookController.php` přidáme novou metodu `edit`. Všimněte si, že tato metoda přijímá parametr `$id`, který jí router (`App.php`) automaticky předá přímo z URL adresy (např. při volání `.../book/edit/5` bude `$id` rovno `5`).
-
-```php
-    // 3. Zobrazení formuláře pro úpravu existující knihy
-    public function edit($id = null) {
-        // Kontrola, zda bylo v URL vůbec předáno nějaké ID
-        if (!$id) {
-            // Vyvolání červené notifikace pro kritickou chybu
-            $this->addErrorMessage('Nebylo zadáno ID knihy k úpravě.');
-            header('Location: ' . BASE_URL . '/index.php');
-            exit;
-        }
-
-        // Načtení potřebných tříd a spojení s databází
-        require_once '../app/models/Database.php';
-        require_once '../app/models/Book.php';
-
-        $database = new Database();
-        $db = $database->getConnection();
-
-        // Získání dat o konkrétní knize
-        $bookModel = new Book($db);
-        $book = $bookModel->getById($id); // Proměnná $book nyní obsahuje asociativní pole dat
-
-        // Bezpečnostní kontrola: Zda kniha s daným ID vůbec existuje
-        if (!$book) {
-            // Pokud knihu někdo mezitím smazal, nebo uživatel zadal do URL neexistující ID
-            $this->addErrorMessage('Požadovaná kniha nebyla v databázi nalezena.');
-            header('Location: ' . BASE_URL . '/index.php');
-            exit;
-        }
-
-        // Pokud je vše v pořádku, načte se připravený soubor s HTML formulářem pro úpravy.
-        // Šablona bude mít automaticky přístup k proměnné $book.
-        require_once '../app/views/books/book_edit.php';
-    }
-```
-
-K dokončení editace je dále ještě potřeba připravit šablonu. Editace tedy po přidání akce do controlleru zatím není funkční.
-
----
-
-### Krok 4: Logika mazání v `BookController.php` (Metoda `delete`)
+### Krok 3: Logika mazání v `BookController.php` (Metoda `delete`)
 
 Aby odkaz pro smazání v tabulce fungoval, musíme v kontroleru vytvořit metodu, která požadavek z URL adresy zachytí, předá ho modelu k fyzickému smazání v databázi a následně uživatele přesměruje zpět na úvodní stránku s příslušnou notifikací.
 
@@ -217,6 +170,52 @@ Díky této metodě je mazání plně funkční (můžeme to případně hned vy
 **TO-DO: (Poznámka pro pokročilejší rozvoj: _Pokud bude aplikace nahrávat a ukládat obrázky na server, právě v této metodě by se před samotným smazáním záznamu z databáze musel přidat kód, který fyzicky smaže i soubor obrázku ze složky public/images/)_.**
 
 ---
+### Krok 4: Logika editace v `BookController.php` (Metoda `edit`)
+
+Jakmile máme v modelu připravenou metodu `getById()`, musíme vytvořit v kontroleru akci, která tuto metodu zavolá a získá data pro konkrétní knihu. Tato data následně předá do HTML šablony (pohledu), aby se mohla předvyplnit do formuláře.
+
+Do souboru `app/controllers/BookController.php` přidáme novou metodu `edit`. Všimněte si, že tato metoda přijímá parametr `$id`, který jí router (`App.php`) automaticky předá přímo z URL adresy (např. při volání `.../book/edit/5` bude `$id` rovno `5`).
+
+```php
+    // 3. Zobrazení formuláře pro úpravu existující knihy
+    public function edit($id = null) {
+        // Kontrola, zda bylo v URL vůbec předáno nějaké ID
+        if (!$id) {
+            // Vyvolání červené notifikace pro kritickou chybu
+            $this->addErrorMessage('Nebylo zadáno ID knihy k úpravě.');
+            header('Location: ' . BASE_URL . '/index.php');
+            exit;
+        }
+
+        // Načtení potřebných tříd a spojení s databází
+        require_once '../app/models/Database.php';
+        require_once '../app/models/Book.php';
+
+        $database = new Database();
+        $db = $database->getConnection();
+
+        // Získání dat o konkrétní knize
+        $bookModel = new Book($db);
+        $book = $bookModel->getById($id); // Proměnná $book nyní obsahuje asociativní pole dat
+
+        // Bezpečnostní kontrola: Zda kniha s daným ID vůbec existuje
+        if (!$book) {
+            // Pokud knihu někdo mezitím smazal, nebo uživatel zadal do URL neexistující ID
+            $this->addErrorMessage('Požadovaná kniha nebyla v databázi nalezena.');
+            header('Location: ' . BASE_URL . '/index.php');
+            exit;
+        }
+
+        // Pokud je vše v pořádku, načte se připravený soubor s HTML formulářem pro úpravy.
+        // Šablona bude mít automaticky přístup k proměnné $book.
+        require_once '../app/views/books/book_edit.php';
+    }
+```
+
+K dokončení editace je dále ještě potřeba připravit šablonu. Editace tedy po přidání akce do controlleru zatím není funkční.
+
+---
+
 
 ### Krok 5: Vytvoření pohledu `book_edit.php` (Formulář pro úpravu)
 
