@@ -106,6 +106,21 @@ Jakmile uživatel formulář upraví a odešle, potřebujeme nová data uložit.
 
 ```
 
+#### c) Metoda pro trvalé smazání (`delete`)
+Pro smazání knihy stačí znát pouze její `ID`. Odesláním dotazu `DELETE` se záznam trvale odstraní z databázové tabulky.
+
+    // Trvalé smazání knihy z databáze
+    public function delete($id) {
+        $sql = "DELETE FROM books WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        
+        // Vrací true při úspěchu, false při chybě
+        return $stmt->execute([':id' => $id]);
+    }
+```
+Model je tímto kompletně připraven zvládnout celou sadu CRUD operací.
+
+
 ---
 
 ### Úprava souboru `Book.php`
