@@ -319,9 +319,7 @@ Kontroler nyní musí tento požadavek zachytit, přijmout ID (v našem příkla
 Do souboru `app/controllers/BookController.php` přidáme metodu `update`:
 
 ```php
-
-```
-// 5. Zpracování dat odeslaných z editačního formuláře
+    // 5. Zpracování dat odeslaných z editačního formuláře
     public function update($id = null) {
         // Zabezpečení: Je k dispozici ID a byl odeslán formulář?
         if (!$id) {
@@ -379,7 +377,7 @@ Do souboru `app/controllers/BookController.php` přidáme metodu `update`:
             $this->addNoticeMessage('Pro úpravu knihy je nutné odeslat formulář.');
         }
     }
-
+```
 
 ---
 
