@@ -226,7 +226,7 @@ Zde je kód pro soubor `book_edit.php`:
 
 ---
 
-## Krok 5: Vytvoření pohledu `book_edit.php` (Formulář pro úpravu)
+### Krok 5: Vytvoření pohledu `book_edit.php` (Formulář pro úpravu)
 
 Když máme v controlleru data o knize připravená v proměnné `$book`, zbývá už jen vytvořit HTML stránku s formulářem, do kterého tato data takzvaně "předvyplníme".
 
