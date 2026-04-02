@@ -46,7 +46,7 @@ Abychom mohli záznamy upravovat a mazat, musíme náš model naučit komunikova
 
 Do souboru `app/models/Book.php` přidáme do třídy `Book` následující tři nové metody:
 
-#### Metoda pro získání jedné konkrétní knihy (`getById`)
+#### a) Metoda pro získání jedné konkrétní knihy (`getById`)
 
 Pro úpravu knihy musíme uživateli zobrazit formulář, ve kterém už budou předvyplněná aktuální data. K tomu potřebujeme metodu, která podle předaného ID najde v databázi přesně jeden záznam.
 
