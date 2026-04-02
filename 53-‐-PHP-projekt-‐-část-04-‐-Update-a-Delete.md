@@ -1,8 +1,16 @@
-## Aktualizace záznamu v DB
-Aby se na úvodní stránce zobrazila reálná data, je nutné propojit všechny tři vrstvy architektury MVC:
-- model musí data vytáhnout z databáze,
-- controler je musí převzít a předat dál,
-- a View (Pohled) je musí vykreslit pomocí HTML.
+## Úprava (Editace) a Mazání existujících záznamů
+
+Zatímco přidání nové knihy vyžadovalo pouze prázdný formulář a výpis knih pouze načtení dat, proces editace je mírně komplexnější. Je totiž rozdělen do dvou navazujících fází, které musí úzce spolupracovat.
+
+Aby bylo možné záznam upravit (případně smazat), je opět nutné zapojit všechny tři vrstvy MVC architektury:
+
+* **Model (Databáze):** * Musí umět vyhledat a vrátit **jeden konkrétní záznam** na základě jeho ID.
+    * Musí obsahovat metodu, která existující data v databázi **přepíše** novými hodnotami (`UPDATE`).
+    * *Pro budoucí mazání:* Musí obsahovat metodu, která záznam podle ID trvale odstraní (`DELETE`).
+* **Kontroler (Logika):** Potřebuje pro editaci dvě oddělené metody. 
+    * První metoda (`edit`) přijme ID knihy, požádá Model o její data a pošle je do HTML šablony.
+    * Druhá metoda (`update`) zachytí odeslaný formulář s upravenými daty a nařídí Modelu jejich uložení.
+* **View (Pohled):** Vykreslí HTML formulář (často se recykluje ten pro přidávání), do kterého se ale do atributů `value` **předvyplní** aktuální data z databáze, aby je uživatel mohl pohodlně přepsat.
 
 
 ### Úprava souboru `Book.php`
