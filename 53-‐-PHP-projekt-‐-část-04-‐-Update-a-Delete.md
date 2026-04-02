@@ -23,12 +23,15 @@ Otevřeme soubor `app/views/books/books_list.php` a najdeme část, kde se pomoc
 Zároveň u tlačítka pro mazání rovnou využijeme jednoduchý JavaScriptový trik (`onclick="return confirm(...)"`), který zabrání nechtěnému smazání kliknutím omylem.
 
 
-
+Tuto buňku tabulky, ve které je zatím akce "Detail":
 ```html
 <td>
     <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>">Detail</a>
 </td>
+```
 
+Upravíme tak, že do ní přidáme odkazy na další akce "Upravit" a "Smazat"
+```html
 <td>
     <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>">Detail</a> | 
     <a href="<?= BASE_URL ?>/index.php?url=book/edit/<?= $book['id'] ?>">Upravit</a> | 
