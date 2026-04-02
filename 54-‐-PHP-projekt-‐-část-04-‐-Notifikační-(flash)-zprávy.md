@@ -16,6 +16,8 @@ session_start();
 
 ```
 
+---
+
 ### Krok 2: Ukládání zpráv v controlleru
 
 V souboru `app/controllers/BookController.php` máme na konci připravené tři prázdné pomocné metody. Nyní do nich doplníme logiku, která předaný text uloží do pole uvnitř Session.
@@ -39,3 +41,42 @@ V souboru `app/controllers/BookController.php` máme na konci připravené tři 
     }
 ```
 
+---
+
+### Krok 3: Vypsání zpráv v HTML pohledu
+Nyní musíme zajistit, aby se tyto uložené zprávy uživateli zobrazily. Ideálním místem je prostor hned pod hlavičkou, například v souboru `app/views/books/books_list.php` (a později i v dalších pohledech).
+
+Do souboru `books_list.php` vložíme hned za `<main>` (nad nadpis "Dostupné knihy") následující kód. Pro názornost jsou v příkladu použity základní inline styly (barvy), aby zprávy vizuálně vynikly:
+
+```html
+<main>
+        
+        <?php if (isset($_SESSION['messages']) && !empty($_SESSION['messages'])): ?>
+            <div class="notifications-container">
+                
+                <?php foreach ($_SESSION['messages'] as $type => $messages): ?>
+                    <?php 
+                        // Jednoduché určení barvy podle typu zprávy
+                        $color = 'black';
+                        if ($type === 'success') $color = 'green';
+                        if ($type === 'error') $color = 'red';
+                        if ($type === 'notice') $color = 'orange';
+                    ?>
+                    
+                    <?php foreach ($messages as $message): ?>
+                        <div style="color: <?= $color ?>; border: 1px solid <?= $color ?>; padding: 10px; margin-bottom: 10px;">
+                            <strong><?= htmlspecialchars($message) ?></strong>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endforeach; ?>
+                
+            </div>
+            
+            <?php 
+                // ZÁSADNÍ KROK: Po vypsání musíme zprávy ze session vymazat, 
+                // aby se nezobrazovaly při každém dalším obnovení stránky!
+                unset($_SESSION['messages']); 
+            ?>
+        <?php endif; ?>
+        <h2>Dostupné knihy</h2>
+```
