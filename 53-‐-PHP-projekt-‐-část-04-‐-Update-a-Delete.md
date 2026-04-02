@@ -216,14 +216,6 @@ Díky této metodě je mazání plně funkční (můžeme to případně hned vy
 
 **TO-DO: (Poznámka pro pokročilejší rozvoj: _Pokud bude aplikace nahrávat a ukládat obrázky na server, právě v této metodě by se před samotným smazáním záznamu z databáze musel přidat kód, který fyzicky smaže i soubor obrázku ze složky public/images/)_.**
 
-Vizuálně bude vypadat téměř stejně jako formulář pro přidání knihy, ale obsahuje dvě klíčové odlišnosti:
-1. **Atribut `action` u formuláře:** Nesměřuje už na metodu `store`, ale na budoucí metodu `update`. Do URL adresy se navíc dynamicky vloží ID upravované knihy (`book/update/5`), aby kontroler věděl, co se přepisuje.
-2. **Atribut `value` u inputů:** Do každého pole se pomocí `<?= htmlspecialchars($book['nazev_sloupce']) ?>` vloží aktuální hodnota z databáze.
-
-Zde je kód pro soubor `book_edit.php`:
-
-
-
 ---
 
 ### Krok 5: Vytvoření pohledu `book_edit.php` (Formulář pro úpravu)
@@ -231,6 +223,12 @@ Zde je kód pro soubor `book_edit.php`:
 Když máme v controlleru data o knize připravená v proměnné `$book`, zbývá už jen vytvořit HTML stránku s formulářem, do kterého tato data takzvaně "předvyplníme".
 
 Vytvoříme nový soubor **`app/views/books/book_edit.php`**.
+
+Vizuálně bude vypadat téměř stejně jako formulář pro přidání knihy, ale obsahuje dvě klíčové odlišnosti:
+1. **Atribut `action` u formuláře:** Nesměřuje už na metodu `store`, ale na budoucí metodu `update`. Do URL adresy se navíc dynamicky vloží ID upravované knihy (`book/update/5`), aby kontroler věděl, co se přepisuje.
+2. **Atribut `value` u inputů:** Do každého pole se pomocí `<?= htmlspecialchars($book['nazev_sloupce']) ?>` vloží aktuální hodnota z databáze.
+
+Zde je kód pro soubor `book_edit.php`:
 
 
 
