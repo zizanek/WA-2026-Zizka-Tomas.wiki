@@ -80,3 +80,9 @@ Do souboru `books_list.php` vložíme hned za `<main>` (nad nadpis "Dostupné kn
         <?php endif; ?>
         <h2>Dostupné knihy</h2>
 ```
+---
+
+## TO-DO
+
+- Protože jsme tento kód pro zprávy dali zatím jen do `books_list.php`, neukáže se nám varování, pokud bychom formulář vyplnili špatně a zůstali na `book_create.php`. 
+- V budoucnu budeme chtít tuto a další duplicity kódu (hlavičku, patičku a zprávy) vyřešit pomocí sdíleného rozvržení (tzv. Layoutu), abychom to nemuseli kopírovat do každého souboru zvlášť.
