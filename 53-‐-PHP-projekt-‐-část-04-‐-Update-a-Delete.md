@@ -210,7 +210,7 @@ Do souboru `app/controllers/BookController.php` přidáme metodu `delete`:
 
 ```
 
-**TO-DO: (Poznámka pro pokročilejší rozvoj: Pokud bude aplikace nahrávat a ukládat obrázky na server, právě v této metodě by se před samotným smazáním záznamu z databáze musel přidat kód, který fyzicky smaže i soubor obrázku ze složky public/images/).**
+**TO-DO: (Poznámka pro pokročilejší rozvoj: _Pokud bude aplikace nahrávat a ukládat obrázky na server, právě v této metodě by se před samotným smazáním záznamu z databáze musel přidat kód, který fyzicky smaže i soubor obrázku ze složky public/images/)_.**
 
 
 ---
