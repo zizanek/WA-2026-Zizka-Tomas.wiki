@@ -389,6 +389,7 @@ Do souboru `app/controllers/BookController.php` přidáme metodu `update`:
 ### Úkol:
 - Zkuste příjít na to, proč se **při editaci záznamu**, u kterého se při jeho vytvoření **nevyplnila subkategorie**, objeví v příslušném poli formuláře 
 `<br /><b>Deprecated</b>:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in <b>C:\xampp\htdocs\BooksAppSkAPriprava2026-04-02\app\views\books\book_edit.php</b> on line <b>46</b><br />`
+- Zajistěte opravu ("fix") tohoto bugu.
 
 ---
 
