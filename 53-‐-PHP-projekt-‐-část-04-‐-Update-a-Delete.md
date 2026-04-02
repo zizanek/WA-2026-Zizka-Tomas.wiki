@@ -63,9 +63,48 @@ Pro úpravu knihy musíme uživateli zobrazit formulář, ve kterém už budou p
     }
 ```
 
+#### b) Metoda pro přepsání dat (`update`)
+Jakmile uživatel formulář upraví a odešle, potřebujeme nová data uložit. Místo příkazu `INSERT` se nyní použije `UPDATE`, který přepíše existující hodnoty u záznamu se shodným ID.
 
 
+```php
+// Aktualizace existující knihy
+    public function update(
+        $id, $title, $author, $category, $subcategory, 
+        $year, $price, $isbn, $description, $link, $images = []
+    ) {
+        $sql = "UPDATE books 
+                SET title = :title, 
+                    author = :author, 
+                    category = :category, 
+                    subcategory = :subcategory, 
+                    year = :year, 
+                    price = :price, 
+                    isbn = :isbn, 
+                    description = :description, 
+                    link = :link, 
+                    images = :images
+                WHERE id = :id";
+                
+        $stmt = $this->db->prepare($sql);
 
+        // Parametrů je stejné množství jako u create, navíc je pouze :id
+        return $stmt->execute([
+            ':id' => $id,
+            ':title' => $title,
+            ':author' => $author,
+            ':category' => $category,
+            ':subcategory' => $subcategory ?: null,
+            ':year' => $year,
+            ':price' => $price,
+            ':isbn' => $isbn,
+            ':description' => $description,
+            ':link' => $link,
+            ':images' => json_encode($images)
+        ]);
+    }
+
+```
 
 ---
 
