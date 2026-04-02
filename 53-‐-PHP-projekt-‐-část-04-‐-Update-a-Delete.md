@@ -41,7 +41,7 @@ Když uživatel nyní klikne na tlačítko "Upravit" u knihy s ID 5, prohlíže�
 
 ---
 
-### Rozšíření modelu `Book.php` pro editaci a mazání
+### Krok 2: Rozšíření modelu `Book.php` pro editaci a mazání
 Abychom mohli záznamy upravovat a mazat, musíme náš model naučit komunikovat s databází pomocí dalších SQL příkazů (`SELECT` s podmínkou, `UPDATE` a `DELETE`). 
 
 Do souboru `app/models/Book.php` přidáme do třídy `Book` následující tři nové metody:
