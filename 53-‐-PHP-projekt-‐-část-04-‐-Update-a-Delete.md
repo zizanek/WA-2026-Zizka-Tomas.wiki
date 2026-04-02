@@ -121,6 +121,14 @@ Pro smazání knihy stačí znát pouze její `ID`. Odesláním dotazu `DELETE` 
 ```
 Model je tímto kompletně připraven zvládnout celou sadu CRUD operací.
 
+---
+
+### Krok 3: Logika editace v `BookController.php` (Metoda `edit`)
+
+Jakmile máme v modelu připravenou metodu `getById()`, musíme vytvořit v kontroleru akci, která tuto metodu zavolá a získá data pro konkrétní knihu. Tato data následně předá do HTML šablony (pohledu), aby se mohla předvyplnit do formuláře.
+
+Do souboru `app/controllers/BookController.php` přidáme novou metodu `edit`. Všimněte si, že tato metoda přijímá parametr `$id`, který jí router (`App.php`) automaticky předá přímo z URL adresy (např. při volání `.../book/edit/5` bude `$id` rovno `5`).
+
 
 ---
 
