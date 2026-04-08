@@ -1,22 +1,22 @@
 ## Sdílené šablony (Layouts): Hlavička a Patička
 
-V naší aplikaci se nyní nachází několik pohledů (seznam, přidání, úprava), ale všechny obsahují téměř identický HTML kód pro úvodní deklarace, hlavičku (navigaci) a patičku. Pokud bychom nyní chtěli do menu přidat nový odkaz, museli bychom ho ručně kopírovat do všech souborů. To je velmi nepraktické a náchylné k chybám.
+V naší aplikaci se nyní nachází několik pohledů (seznam, přidání, úprava), ale všechny obsahují téměř identický HTML kód pro úvodní deklarace, hlavičku (navigaci) a patičku. Abychom se neopakovali (princip DRY) a usnadnili si budoucí úpravy (např. přidání odkazů pro přihlášené uživatele), vyčleníme tyto společné části do samostatných souborů.
 
-Řešením je vyčlenit tyto společné části do samostatných souborů a v našich pohledech je pouze "na čtení" vkládat. Zároveň do sdílené hlavičky přesuneme logiku pro zobrazování **Flash zpráv**, díky čemuž budou notifikace automaticky fungovat úplně všude!
+Zároveň do sdílené hlavičky přesuneme logiku pro zobrazování **Flash zpráv**, díky čemuž budou notifikace automaticky fungovat úplně všude.
 
 ### Krok 1: Vytvoření sdílené hlavičky (`header.php`)
 
 Ve složce `app/views/` vytvoříme novou podsložku `layout` a v ní soubor **`header.php`** (celá cesta tedy bude `app/views/layout/header.php`).
 
-Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také výpis ze Session:
+Do tohoto souboru vložíme začátek HTML, navigaci a také kontejner pro výpis zpráv ze Session:
 
-```phtml
+```php
 <!DOCTYPE html>
 <html lang="cs" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="[https://unpkg.com/@tailwindcss/browser@4](https://unpkg.com/@tailwindcss/browser@4)"></script>
     <title>Knihovna - Výuková aplikace</title>
 </head>
 <body class="bg-[#1a1c1e] text-slate-200 min-h-screen font-sans flex flex-col">
@@ -42,10 +42,9 @@ Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také v
         </div>
     </header>
 
-    <main class="container mx-auto px-6 py-10 flex-grow">
-        
+    <div class="container mx-auto px-6 pt-8">
         <?php if (isset($_SESSION['messages']) && !empty($_SESSION['messages'])): ?>
-            <div class="mb-8 space-y-3">
+            <div class="space-y-3">
                 <?php foreach ($_SESSION['messages'] as $type => $messages): ?>
                     <?php 
                         $styles = [
@@ -64,6 +63,7 @@ Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také v
                 <?php unset($_SESSION['messages']); ?>
             </div>
         <?php endif; ?>
+    </div>
 ```
 
 ---
@@ -73,8 +73,6 @@ Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také v
 Ve stejné složce vytvoříme soubor **`footer.php`** (`app/views/layout/footer.php`). Sem přesuneme uzavření tagu `<main>`, patičku a konec dokumentu:
 
 ```phtml
-    </main>
-
     <footer class="mt-auto border-t border-slate-800 py-8 text-center bg-[#1a1c1e]">
         <p class="text-slate-600 text-sm tracking-widest uppercase italic">&copy; WA 2026 - Výukový projekt v kovovém stylu</p>
     </footer>
@@ -88,30 +86,31 @@ Krok 3: Pročištění samotných pohledů (Příklad)
 
 Nyní můžeme otevřít naše stávající pohledy (např. `books_list.php`,` book_create.php`, `book_edit.php`) a smazat z nich veškerý redundantní kód hlavičky, patičky a výpisu notifikací.
 
-Místo obrovského bloku HTML kódu jednoduše na první řádek souboru zavoláme naši hlavičku a na poslední řádek patičku.
+Do každého souboru na první řádek vložíme hlavičku, následně celý obsah zabalíme do tagu <main> a na konec souboru vložíme patičku. Tím zachováme čistou strukturu a editory kódu (IDE) nebudou hlásit chyby.
 
 Takto teď bude vypadat soubor `app/views/books/books_list.php`:
 
 ```phtml
 <?php require_once '../app/views/layout/header.php'; ?>
+<main class="container mx-auto px-6 pb-10 pt-6 flex-grow">
+  <div class="flex justify-between items-end mb-6">
+      <h2 class="text-3xl font-light tracking-widest text-slate-400 uppercase">Dostupné knihy</h2>
+  </div>
 
-<div class="flex justify-between items-end mb-6">
-    <h2 class="text-3xl font-light tracking-widest text-slate-400 uppercase">Dostupné knihy</h2>
-</div>
-
-<div class="bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden shadow-2xl backdrop-blur-sm">
-    <?php if (empty($books)): ?>
-        <div class="p-10 text-center text-slate-500 italic">
-            V databázi se zatím nenachází žádné knihy.
-        </div>
-    <?php else: ?>
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-            <!-- Kód pro tabulku --> 
-            </table>
-        </div>
-    <?php endif; ?>
-</div>
+  <div class="bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden shadow-2xl backdrop-blur-sm">
+      <?php if (empty($books)): ?>
+          <div class="p-10 text-center text-slate-500 italic">
+              V databázi se zatím nenachází žádné knihy.
+          </div>
+      <?php else: ?>
+          <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <!-- Kód pro tabulku --> 
+              </table>
+          </div>
+      <?php endif; ?>
+  </div>
+</main>
 
 <?php require_once '../app/views/layout/footer.php'; ?>
 ```
