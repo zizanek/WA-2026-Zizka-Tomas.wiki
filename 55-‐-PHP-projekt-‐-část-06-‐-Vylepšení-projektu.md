@@ -126,3 +126,62 @@ Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php
 Zatímco textová data z formuláře nám do PHP "přitečou" v poli `$_POST`, pro fyzické soubory má PHP vyhrazené speciální pole `$_FILES`. Naším cílem je tyto soubory vzít z dočasné paměti serveru, bezpečně je přejmenovat (aby se dvě knihy se stejným názvem obrázku nepřepsaly) a přesunout je do trvalé složky.
 
 Do databáze se pak NEUKLÁDÁ samotný obrázek, ale **pouze textový řetězec s jeho novým názvem**.
+
+### Krok 1: Vytvoření složky pro obrázky
+
+Než začneme programovat, musíme mít na serveru místo, kam budeme soubory fyzicky ukládat. 
+Ve složce **`public/`** vytvoříme novou složku s názvem **`uploads`**. Cesta k ní tedy bude `public/uploads/`.
+*(Tip pro praxi: Na reálném serveru (hostingu) musí mít tato složka správná práva pro zápis (CHMOD 755 nebo 777), aby do ní mohlo PHP zapisovat).*
+
+### Krok 2: Pomocná metoda pro upload (`BookController.php`)
+
+Abychom si nešpinili metody `store` a `update` desítkami řádků kódu pro nahrávání, vytvoříme si v `BookController.php` (ideálně úplně dole k notifikacím) novou chráněnou metodu, která se o vše postará a vrátí nám jen pole úspěšně nahraných názvů.
+
+```php
+    // --- Pomocná metoda pro zpracování nahrávání obrázků ---
+    protected function processImageUploads() {
+        $uploadedFiles = [];
+        
+        // Cesta ke složce, kam se budou obrázky fyzicky ukládat (relativně od index.php)
+        $uploadDir = __DIR__ . '/../../public/uploads/'; 
+        
+        // Zkontrolujeme, zda vůbec existuje adresář, pokud ne, vytvoříme ho
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+
+        // Zkontrolujeme, zda byl odeslán alespoň jeden soubor
+        if (isset($_FILES['images']) && !empty($_FILES['images']['name'][0])) {
+            $fileCount = count($_FILES['images']['name']);
+
+            for ($i = 0; $i < $fileCount; $i++) {
+                // Pokud při nahrávání tohoto konkrétního souboru nedošlo k chybě
+                if ($_FILES['images']['error'][$i] === UPLOAD_ERR_OK) {
+                    
+                    $tmpName = $_FILES['images']['tmp_name'][$i];
+                    $originalName = basename($_FILES['images']['name'][$i]);
+                    // Zjištění koncovky (např. jpg, png)
+                    $fileExtension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+
+                    // Můžeme zde přidat i kontrolu povolených formátů (volitelné)
+                    $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+                    if (!in_array($fileExtension, $allowedExtensions)) {
+                        continue; // Přeskočíme nepodporovaný soubor
+                    }
+
+                    // 1. Vygenerování unikátního jména pomocí aktuálního času a náhodného řetězce
+                    // např: book_64a2b1c_8f2a.jpg
+                    $newName = 'book_' . uniqid() . '_' . substr(md5(mt_rand()), 0, 4) . '.' . $fileExtension;
+                    $targetFilePath = $uploadDir . $newName;
+
+                    // 2. Fyzický přesun souboru z dočasné paměti do naší složky uploads
+                    if (move_uploaded_file($tmpName, $targetFilePath)) {
+                        // 3. Uložení POUZE NÁZVU do pole, které pak pošleme databázi
+                        $uploadedFiles[] = $newName; 
+                    }
+                }
+            }
+        }
+        return $uploadedFiles;
+    }
+```
