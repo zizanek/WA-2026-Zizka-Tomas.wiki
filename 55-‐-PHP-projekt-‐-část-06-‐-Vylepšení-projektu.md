@@ -10,7 +10,7 @@ Ve složce `app/views/` vytvoříme novou podsložku `layout` a v ní soubor **`
 
 Do tohoto souboru vložíme začátek HTML, navigaci a také kontejner pro výpis zpráv ze Session:
 
-```php
+```phtml
 <!DOCTYPE html>
 <html lang="cs" class="h-full">
 <head>
