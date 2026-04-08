@@ -107,7 +107,8 @@ Takto teď bude vypadat soubor `app/views/books/books_list.php`:
     <?php else: ?>
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
-                </table>
+            <!-- Kód pro tabulku --> 
+            </table>
         </div>
     <?php endif; ?>
 </div>
