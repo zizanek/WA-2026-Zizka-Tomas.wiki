@@ -117,3 +117,8 @@ Takto teď bude vypadat soubor `app/views/books/books_list.php`:
 ```
 
 Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php` a `book_edit.php`. Formuláře díky tomu budou obsahovat pouze samotný tag <form> a jeho políčka!
+
+---
+---
+
+## Implementace nahrávání obrázků...
