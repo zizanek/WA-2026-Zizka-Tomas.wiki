@@ -82,7 +82,7 @@ Ve stejné složce vytvoříme soubor **`footer.php`** (`app/views/layout/footer
 ```
 ---
 
-Krok 3: Pročištění samotných pohledů (Příklad)
+### Krok 3: Pročištění samotných pohledů (Příklad)
 
 Nyní můžeme otevřít naše stávající pohledy (např. `books_list.php`,` book_create.php`, `book_edit.php`) a smazat z nich veškerý redundantní kód hlavičky, patičky a výpisu notifikací.
 
