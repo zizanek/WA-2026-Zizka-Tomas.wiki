@@ -67,3 +67,18 @@ Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také v
 ```
 
 ---
+
+### Krok 2: Vytvoření sdílené patičky (`footer.php`)
+
+Ve stejné složce vytvoříme soubor **`footer.php`** (`app/views/layout/footer.php`). Sem přesuneme uzavření tagu `<main>`, patičku a konec dokumentu:
+
+```php
+    </main>
+
+    <footer class="mt-auto border-t border-slate-800 py-8 text-center bg-[#1a1c1e]">
+        <p class="text-slate-600 text-sm tracking-widest uppercase italic">&copy; WA 2026 - Výukový projekt v kovovém stylu</p>
+    </footer>
+
+</body>
+</html>
+```
