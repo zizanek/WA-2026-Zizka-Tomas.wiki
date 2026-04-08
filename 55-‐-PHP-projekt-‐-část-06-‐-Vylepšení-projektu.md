@@ -72,7 +72,7 @@ Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také v
 
 Ve stejné složce vytvoříme soubor **`footer.php`** (`app/views/layout/footer.php`). Sem přesuneme uzavření tagu `<main>`, patičku a konec dokumentu:
 
-```php
+```phtml
     </main>
 
     <footer class="mt-auto border-t border-slate-800 py-8 text-center bg-[#1a1c1e]">
