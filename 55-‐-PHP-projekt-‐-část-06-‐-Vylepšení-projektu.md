@@ -82,3 +82,37 @@ Ve stejné složce vytvoříme soubor **`footer.php`** (`app/views/layout/footer
 </body>
 </html>
 ```
+---
+
+Krok 3: Pročištění samotných pohledů (Příklad)
+
+Nyní můžeme otevřít naše stávající pohledy (např. `books_list.php`,` book_create.php`, `book_edit.php`) a smazat z nich veškerý redundantní kód hlavičky, patičky a výpisu notifikací.
+
+Místo obrovského bloku HTML kódu jednoduše na první řádek souboru zavoláme naši hlavičku a na poslední řádek patičku.
+
+Takto teď bude vypadat soubor `app/views/books/books_list.php`:
+
+```phtml
+<?php require_once '../app/views/layout/header.php'; ?>
+
+<div class="flex justify-between items-end mb-6">
+    <h2 class="text-3xl font-light tracking-widest text-slate-400 uppercase">Dostupné knihy</h2>
+</div>
+
+<div class="bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden shadow-2xl backdrop-blur-sm">
+    <?php if (empty($books)): ?>
+        <div class="p-10 text-center text-slate-500 italic">
+            V databázi se zatím nenachází žádné knihy.
+        </div>
+    <?php else: ?>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                </table>
+        </div>
+    <?php endif; ?>
+</div>
+
+<?php require_once '../app/views/layout/footer.php'; ?>
+```
+
+Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php` a `book_edit.php`. Formuláře díky tomu budou obsahovat pouze samotný tag <form> a jeho políčka!
