@@ -121,4 +121,8 @@ Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php
 ---
 ---
 
-## Implementace nahrávání obrázků...
+## Implementace nahrávání obrázků
+
+Zatímco textová data z formuláře nám do PHP "přitečou" v poli `$_POST`, pro fyzické soubory má PHP vyhrazené speciální pole `$_FILES`. Naším cílem je tyto soubory vzít z dočasné paměti serveru, bezpečně je přejmenovat (aby se dvě knihy se stejným názvem obrázku nepřepsaly) a přesunout je do trvalé složky.
+
+Do databáze se pak NEUKLÁDÁ samotný obrázek, ale **pouze textový řetězec s jeho novým názvem**.
