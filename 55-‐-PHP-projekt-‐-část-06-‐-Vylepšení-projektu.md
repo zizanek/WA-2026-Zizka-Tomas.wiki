@@ -10,7 +10,7 @@ Ve složce `app/views/` vytvoříme novou podsložku `layout` a v ní soubor **`
 
 Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také výpis ze Session:
 
-```php
+```html
 <!DOCTYPE html>
 <html lang="cs" class="h-full">
 <head>
