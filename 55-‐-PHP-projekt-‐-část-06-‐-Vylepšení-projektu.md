@@ -16,7 +16,7 @@ Do tohoto souboru přesuneme začátek HTML dokumentu, styly, navigaci a také v
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="[https://unpkg.com/@tailwindcss/browser@4](https://unpkg.com/@tailwindcss/browser@4)"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Knihovna - Výuková aplikace</title>
 </head>
 <body class="bg-[#1a1c1e] text-slate-200 min-h-screen font-sans flex flex-col">
