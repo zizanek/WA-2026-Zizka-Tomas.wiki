@@ -92,6 +92,7 @@ Takto teď bude vypadat soubor `app/views/books/books_list.php`:
 
 ```phtml
 <?php require_once '../app/views/layout/header.php'; ?>
+
 <main class="container mx-auto px-6 pb-10 pt-6 flex-grow">
   <div class="flex justify-between items-end mb-6">
       <h2 class="text-3xl font-light tracking-widest text-slate-400 uppercase">Dostupné knihy</h2>
