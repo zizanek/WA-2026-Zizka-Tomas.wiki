@@ -185,3 +185,10 @@ Abychom si nešpinili metody `store` a `update` desítkami řádků kódu pro na
         return $uploadedFiles;
     }
 ```
+---
+
+### Krok 3: Napojení do metod `store`a `update`
+
+Nyní najdeme v `BookController.php` naše metody pro ukládání (store a update). Zhruba v jejich polovině máme připravený "prozatímní zástupce" pole $uploadedImages = [];.
+
+Tento prázdný řádek smažte a nahraďte ho zavoláním naší nové šikovné metody:
