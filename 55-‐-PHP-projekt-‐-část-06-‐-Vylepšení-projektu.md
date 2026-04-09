@@ -173,4 +173,4 @@ class BookDTO {
 }
 ```
 ### Krok 2: Úprava Modelu (Book.php)
-**POkračovat s tímto vylepšením budeme na cvičení 16.4.2026.**
+**Pokračovat s tímto vylepšením budeme na cvičení 16.4.2026.**
