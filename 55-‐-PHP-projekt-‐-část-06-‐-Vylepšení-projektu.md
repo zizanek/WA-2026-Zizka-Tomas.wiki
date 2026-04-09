@@ -274,3 +274,12 @@ Tento kód počká, až uživatel vybere soubory. Pokud vybere jeden, vypíše j
     });
 </script>
 ```
+
+---
+
+### TO-DO: Krok 5: Zobrazení a zachování existujících obrázků při editaci
+Když upravujeme existující knihu, musíme uživateli přehledně vypsat, jaké soubory už k ní má nahrané. Zároveň musíme v naší aplikaci ošetřit situaci, aby se tyto původní obrázky z databáze nesmazaly v případě, že uživatel při úpravě textů žádné nové fotky nenahraje.
+
+**Nyní se to takto děje.**
+
+**Úkol pro studenty:** Pokuste se tento problém vyřešit. Kde všude musíme udělat změny?
