@@ -116,7 +116,7 @@ Takto teď bude vypadat soubor `app/views/books/books_list.php`:
 <?php require_once '../app/views/layout/footer.php'; ?>
 ```
 
-Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php` a `book_edit.php`. Formuláře díky tomu budou obsahovat pouze samotný tag <form> a jeho políčka!
+Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php` a `book_edit.php`. Formuláře díky tomu budou obsahovat pouze samotný tag `<form>` a jeho políčka!
 
 ---
 ---
