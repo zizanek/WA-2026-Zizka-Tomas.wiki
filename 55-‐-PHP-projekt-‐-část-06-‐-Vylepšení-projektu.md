@@ -257,7 +257,7 @@ Tento kód počká, až uživatel vybere soubory. Pokud vybere jeden, vypíše j
         
         if (files.length === 0) {
             // Uživatel výběr zrušil
-            fileTitle.textContent = 'Klikni pro výběr souborů';
+            fileTitle.textContent = 'Klikněte pro výběr souborů';
             fileTitle.className = 'text-sm text-slate-400 font-semibold';
             fileInfo.textContent = 'Žádné soubory nebyly vybrány';
         } else if (files.length === 1) {
