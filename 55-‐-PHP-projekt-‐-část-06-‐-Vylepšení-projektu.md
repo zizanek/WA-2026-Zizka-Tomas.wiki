@@ -189,6 +189,22 @@ Abychom si nešpinili metody `store` a `update` desítkami řádků kódu pro na
 
 ### Krok 3: Napojení do metod `store`a `update`
 
-Nyní najdeme v `BookController.php` naše metody pro ukládání (store a update). Zhruba v jejich polovině máme připravený "prozatímní zástupce" pole $uploadedImages = [];.
+Nyní najdeme v `BookController.php` naše metody pro ukládání (store a update). Zhruba v jejich polovině máme připravený "prozatímní zástupce" pole `$uploadedImages = [];`.
 
-Tento prázdný řádek smažte a nahraďte ho zavoláním naší nové šikovné metody:
+Tento prázdný řádek smažeme a nahradíme ho zavoláním výše uvedené metody `processImageUploads()`:
+
+```php
+// ... předchozí kód pro získání textových dat z $_POST ...
+
+            $link = htmlspecialchars($_POST['link'] ?? '');
+            $description = htmlspecialchars($_POST['description'] ?? '');
+
+            // ZDE JE ZMĚNA: Zavolání metody, která zpracuje soubory v $_FILES
+            // Vrátí nám hezké pole s novými názvy (např. ['book_123.jpg', 'book_456.png'])
+            $uploadedImages = $this->processImageUploads(); 
+
+            // 2. Komunikace s databází a modelem
+            require_once '../app/models/Database.php';
+
+            // ... zbytek kódu zůstává beze změny ...
+```
