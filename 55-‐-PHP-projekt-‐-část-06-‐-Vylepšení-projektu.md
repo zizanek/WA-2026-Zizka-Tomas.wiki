@@ -237,3 +237,40 @@ Najdeme část formuláře pro nahrávání obrázků. Upravíme nadpis a přid�
     </div>
 </div>
 ```
+
+#### Přidání JavaScriptu
+
+Na úplný konec obou souborů (klidně těsně pod formulář, ale před `</main>`) vložíme tento krátký skript.
+
+Tento kód počká, až uživatel vybere soubory. Pokud vybere jeden, vypíše jeho jméno. Pokud jich vybere více, vypíše jejich celkový počet.
+
+```javascript
+<script>
+    // Najdeme naše HTML prvky podle ID
+    const fileInput = document.getElementById('images');
+    const fileTitle = document.getElementById('file-title');
+    const fileInfo = document.getElementById('file-info');
+
+    // Posloucháme událost 'change' (změna hodnoty v inputu)
+    fileInput.addEventListener('change', function(event) {
+        const files = event.target.files;
+        
+        if (files.length === 0) {
+            // Uživatel výběr zrušil
+            fileTitle.textContent = 'Klikni pro výběr souborů';
+            fileTitle.className = 'text-sm text-slate-400 font-semibold';
+            fileInfo.textContent = 'Žádné soubory nebyly vybrány';
+        } else if (files.length === 1) {
+            // Vybrán 1 soubor - ukážeme jeho název
+            fileTitle.textContent = 'Soubor připraven';
+            fileTitle.className = 'text-sm text-blue-400 font-bold';
+            fileInfo.textContent = files[0].name;
+        } else {
+            // Vybráno více souborů - ukážeme počet
+            fileTitle.textContent = 'Soubory připraveny';
+            fileTitle.className = 'text-sm text-blue-400 font-bold';
+            fileInfo.textContent = 'Vybráno celkem: ' + files.length + ' souborů';
+        }
+    });
+</script>
+```
