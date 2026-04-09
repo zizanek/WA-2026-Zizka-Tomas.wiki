@@ -121,6 +121,14 @@ Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php
 ---
 ---
 
-## DTO
+## Refaktoring: Zavedení DTO (Data Transfer Object)
 
+Jak naše aplikace roste, narážíme na jeden zásadní architektonický problém. Podívejte se do `BookController.php` na volání `store` metody pro uložení knihy:
+
+```php
+$isSaved = $bookModel->create(
+    $title, $author, $category, $subcategory, 
+    $year, $price, $isbn, $description, $link, $uploadedImages
+);
+```
 
