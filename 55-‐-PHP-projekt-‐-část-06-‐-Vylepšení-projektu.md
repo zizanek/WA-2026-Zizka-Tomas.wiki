@@ -134,5 +134,41 @@ $isSaved = $bookModel->create(
 
 Předáváme metodě 10 samostatných parametrů! Co se stane, když budeme chtít do databáze přidat další sloupec (např. `publisher` nebo `page`s)? Budeme muset upravit počet parametrů při volání v Kontroleru a následně i definici metody v Modelu. Práce s tolika parametry je nepřehledná a náchylná k chybám (stačí přehodit pořadí dvou proměnných a aplikace se rozbije).
 
+**Řešení**: Zabalíme všechna tato data do jediné "přepravní krabice" – objektu typu DTO (Data Transfer Object) a Modelu předáme pouze tuto jednu krabici.
 
+### Krok 1: Vytvoření třídy `BookDTO`
 
+Ve složce `app/` vytvoříme  novou podsložku `dto` a v ní soubor `BookDTO.php` (cesta: `app/dto/BookDTO.php`).
+
+Tato třída nebude obsahovat žádnou složitou logiku, bude sloužit čistě jako bezpečný nosič dat. Pro jednoduchost použijeme veřejné vlastnosti (public properties).
+
+```php
+<?php
+
+class BookDTO {
+    public $title;
+    public $author;
+    public $isbn;
+    public $category;
+    public $subcategory;
+    public $year;
+    public $price;
+    public $link;
+    public $description;
+    public $images;
+
+    // Konstruktor naplní objekt daty hned při jeho vytvoření
+    public function __construct($data) {
+        $this->title = $data['title'] ?? '';
+        $this->author = $data['author'] ?? '';
+        $this->isbn = $data['isbn'] ?? '';
+        $this->category = $data['category'] ?? '';
+        $this->subcategory = $data['subcategory'] ?? '';
+        $this->year = $data['year'] ?? 0;
+        $this->price = $data['price'] ?? 0;
+        $this->link = $data['link'] ?? '';
+        $this->description = $data['description'] ?? '';
+        $this->images = $data['images'] ?? [];
+    }
+}
+```
