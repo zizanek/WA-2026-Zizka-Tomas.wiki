@@ -152,7 +152,7 @@ Tento kód počká, až uživatel vybere soubory. Pokud vybere jeden, vypíše j
 </script>
 ```
 
-_Souvislost s designem - platí pro projekt vyučujícího: Nezapomeňte upravit barvu textu v book_edit.php z text-blue-400 na text-emerald-400, abychom dodrželi barevné kódování šablony!_
+_Souvislost s designem - platí pro projekt vyučujícího: Nezapomenout upravit barvu textu v book_edit.php z text-blue-400 na text-emerald-400, abychom dodrželi barevné kódování šablony!_
 
 ---
 
