@@ -189,7 +189,7 @@ Abychom si nešpinili metody `store` a `update` desítkami řádků kódu pro na
 
 ### Krok 3: Napojení do metod `store`a `update`
 
-Nyní najdeme v `BookController.php` naše metody pro ukládání (store a update). Zhruba v jejich polovině máme připravený "prozatímní zástupce" pole `$uploadedImages = [];`.
+Nyní najdeme v `BookController.php` naše metody pro ukládání (`store` a `update`). Zhruba v jejich polovině máme připravený "prozatímní zástupce" pole `$uploadedImages = [];`.
 
 Tento prázdný řádek smažeme a nahradíme ho zavoláním výše uvedené metody `processImageUploads()`:
 
@@ -208,3 +208,4 @@ Tento prázdný řádek smažeme a nahradíme ho zavoláním výše uvedené met
 
             // ... zbytek kódu zůstává beze změny ...
 ```
+_(Nezapomeneme tuto změnu provést v obou metodách – `store` i `update`!)_
