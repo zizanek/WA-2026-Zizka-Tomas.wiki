@@ -121,3 +121,6 @@ Stejný princip aplikujeme (`require_once` nahoře a dole) i na `book_create.php
 ---
 ---
 
+## DTO
+
+
