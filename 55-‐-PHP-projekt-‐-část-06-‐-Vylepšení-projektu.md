@@ -132,3 +132,7 @@ $isSaved = $bookModel->create(
 );
 ```
 
+Předáváme metodě 10 samostatných parametrů! Co se stane, když budeme chtít do databáze přidat další sloupec (např. `publisher` nebo `page`s)? Budeme muset upravit počet parametrů při volání v Kontroleru a následně i definici metody v Modelu. Práce s tolika parametry je nepřehledná a náchylná k chybám (stačí přehodit pořadí dvou proměnných a aplikace se rozbije).
+
+
+
