@@ -209,3 +209,31 @@ Tento prázdný řádek smažeme a nahradíme ho zavoláním výše uvedené met
             // ... zbytek kódu zůstává beze změny ...
 ```
 _(Nezapomeneme tuto změnu provést v obou metodách – `store` i `update`!)_
+
+---
+
+### Krok 4: Vylepšení UX: Zobrazení vybraných obrázků ve formuláři
+
+Když jsme pro nahrávání souborů vytvořili vlastní moderní design (tzv. "Dropzone" pole) a skryli původní prvek prohlížeče, ztratili jsme tím automatickou textovou odezvu. Uživatel po výběru fotek nevidí, že se skutečně něco stalo.
+
+Tento problém se ve webovém vývoji vždy řeší pomocí jednoduchého JavaScriptu, který "naslouchá" změnám na skrytém inputu a po výběru souborů aktualizuje text na obrazovce.
+
+#### Úprava HTML v šablonách
+Otevřeme soubory **`app/views/books/book_create.php`** a **`app/views/books/book_edit.php`**. 
+
+Najdeme část formuláře pro nahrávání obrázků. Upravíme nadpis a přidáme textovým prvkům `id`, aby je náš JavaScript mohl snadno najít:
+
+```html
+<div class="md:col-span-2">
+    <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Obrázky knihy</label>
+    <div class="w-full">
+        <label for="images" class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-600 border-dashed rounded-lg cursor-pointer bg-slate-800/30 hover:bg-slate-700/50 hover:border-blue-400 transition-colors">
+            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                <span id="file-title" class="text-sm text-slate-400 font-semibold">Klikni pro výběr souborů</span>
+                <span id="file-info" class="text-xs text-slate-500 mt-1 text-center px-4">Žádné soubory nebyly vybrány</span>
+            </div>
+            <input type="file" id="images" name="images[]" multiple accept="image/*" class="hidden">
+        </label>
+    </div>
+</div>
+```
