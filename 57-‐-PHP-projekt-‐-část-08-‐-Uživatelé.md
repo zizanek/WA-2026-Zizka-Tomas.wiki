@@ -1,1 +1,1 @@
-57 ‐ PHP projekt ‐ část 08 ‐ Uživatelé
+Přihlašování (autentizace) a řízení přístupu (autorizace – kdo může jakou knihu upravovat)
