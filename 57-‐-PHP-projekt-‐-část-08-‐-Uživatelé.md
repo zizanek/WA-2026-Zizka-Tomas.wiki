@@ -404,7 +404,7 @@ Chceme dosáhnout toho, aby:
 Otevřete si soubor **`app/views/layout/header.php`**, najděte blok s navigací (`<nav>...`) a nahraďte ho tímto kódem využívajícím podmínku nad `$_SESSION`:
 
 ```php
-<nav class="mt-4 md:mt-0">
+          <nav class="mt-4 md:mt-0">
                 <ul class="flex items-center space-x-6">
                     <li>
                         <a href="<?= BASE_URL ?>/index.php" class="hover:text-blue-400 transition-colors font-medium">Seznam knih</a>
