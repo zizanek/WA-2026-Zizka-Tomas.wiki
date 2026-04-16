@@ -56,6 +56,8 @@ ADD CONSTRAINT `fk_book_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users
 
 Díky nastavení `ON DELETE SET NULL` se stane to, že pokud bys někdy v budoucnu smazal uživatele z databáze, jeho knihy nezmizí s ním (což by mohlo rozbít katalog), ale u jeho knih se do těchto sloupců zapíše prázdná hodnota (NULL).
 
+---
+
 #### Teoretická odbočka: Co se stane, když smažeme autora? (Referenční integrita)
 
 Při propojování tabulek pomocí Cizích klíčů (Foreign Keys) musíme databázi říct, jak se má zachovat, když se pokusíme smazat "rodičovský" záznam (v našem případě Uživatele), na který už odkazují nějaké "dětské" záznamy (Knihy). 
@@ -73,3 +75,82 @@ Databáze nám nabízí tři hlavní ochranné strategie (chování při smazán
 3. **`ON DELETE RESTRICT` nebo `NO ACTION` (Zabránění smazání)**
    * *Jak to funguje:* Databáze vás **nenechá** uživatele vůbec smazat, dokud má u sebe v tabulce zapsanou alespoň jednu knihu. Vyhodí SQL chybu.
    * *Kdy použít:* Pokud chcete maximální bezpečnost dat a nutíte administrátora, aby nejprve knihy ručně přepsal na jiného uživatele (nebo je smazal), a teprve s "čistým štítem" mu dovolíte smazat daného uživatele.
+
+---
+
+### Krok 2: Vytvoření Modelu uživatele (User.php)
+
+Ve složce `app/models/` vytvořte nový soubor `User.php`.
+
+Tento model bude mít na starosti dvě hlavní věci: uložení nového uživatele (registrace) a vyhledání uživatele podle emailu (pro kontrolu při přihlašování).
+
+```php
+<?php
+
+class User {
+    private PDO $db;
+
+    public function __construct(PDO $db) {
+        $this->db = $db;    
+    }
+
+    // 1. Registrace nového uživatele (nyní přijímá i jméno, příjmení a přezdívku)
+    public function register(
+        string $username, 
+        string $email, 
+        string $password, 
+        ?string $firstName = null, 
+        ?string $lastName = null, 
+        ?string $nickname = null
+    ): bool {
+        // Kontrola, zda uživatel s tímto emailem už neexistuje
+        if ($this->findByEmail($email)) {
+            return false; // Email už je zabraný
+        }
+
+        // ZABEZPEČENÍ: Vytvoření bezpečného hashe z hesla
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        // SQL dotaz rozšířen o nová pole
+        $sql = "INSERT INTO users (username, email, password, first_name, last_name, nickname) 
+                VALUES (:username, :email, :password, :first_name, :last_name, :nickname)";
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            ':username' => $username,
+            ':email' => $email,
+            ':password' => $hashedPassword, // Do DB ukládáme hash, nikoliv čisté heslo!
+            ':first_name' => $firstName,
+            ':last_name' => $lastName,
+            ':nickname' => $nickname
+        ]);
+    }
+
+    // 2. Nalezení uživatele podle emailu (použijeme při přihlašování)
+    public function findByEmail(string $email) {
+        $sql = "SELECT * FROM users WHERE email = :email";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':email' => $email]);
+        
+        // Vrátí pole s daty uživatele, nebo false pokud neexistuje
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    
+    // 3. Získání uživatele podle ID (hodí se pro zobrazení profilu atd.)
+    public function findById(int $id) {
+        // Zde jsme také přidali nová pole, aby se nám při načtení profilu vypsalo všechno
+        $sql = "SELECT id, username, email, first_name, last_name, nickname, created_at FROM users WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+}
+```
+
+***
+
+Tímto máme připravený naprostý základ. Model `User` využívá vestavěnou PHP funkci `password_hash()`, což je moderní standard (automaticky generuje tzv. "salt (sůl)" a šifruje pomocí algoritmu bcrypt/argon2).
+
+
+
