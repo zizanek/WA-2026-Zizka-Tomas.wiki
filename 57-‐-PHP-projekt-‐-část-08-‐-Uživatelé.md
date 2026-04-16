@@ -55,3 +55,21 @@ ADD CONSTRAINT `fk_book_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users
 ```
 
 Díky nastavení `ON DELETE SET NULL` se stane to, že pokud bys někdy v budoucnu smazal uživatele z databáze, jeho knihy nezmizí s ním (což by mohlo rozbít katalog), ale u jeho knih se do těchto sloupců zapíše prázdná hodnota (NULL).
+
+#### Teoretická odbočka: Co se stane, když smažeme autora? (Referenční integrita)
+
+Při propojování tabulek pomocí Cizích klíčů (Foreign Keys) musíme databázi říct, jak se má zachovat, když se pokusíme smazat "rodičovský" záznam (v našem případě Uživatele), na který už odkazují nějaké "dětské" záznamy (Knihy). 
+
+Databáze nám nabízí tři hlavní ochranné strategie (chování při smazání – `ON DELETE`):
+
+1. **`ON DELETE SET NULL` (Nastavení na prázdnou hodnotu)**
+   * *Jak to funguje:* Smažete uživatele, ale jeho knihy v databázi zůstanou. Do sloupce `created_by` se pouze automaticky zapíše `NULL` (hodnota odstraněna / neznámý autor).
+   * *Kdy použít:* **Toto je náš případ!** Nechceme, aby smazáním čtenářského nebo administrátorského účtu zmizely z katalogu reálné knihy.
+
+2. **`ON DELETE CASCADE` (Kaskádové smazání)**
+   * *Jak to funguje:* Smažete uživatele a databáze funguje jako domino – okamžitě a nenávratně smaže i úplně všechny knihy, které měl tento uživatel u sebe zapsané.
+   * *Kdy použít:* U striktních závislostí. Například pokud byste mazali samotnou Knihu, chtěli byste kaskádově smazat i všechny její recenze. Bez knihy nedávají její recenze žádný smysl.
+
+3. **`ON DELETE RESTRICT` nebo `NO ACTION` (Zabránění smazání)**
+   * *Jak to funguje:* Databáze vás **nenechá** uživatele vůbec smazat, dokud má u sebe v tabulce zapsanou alespoň jednu knihu. Vyhodí SQL chybu.
+   * *Kdy použít:* Pokud chcete maximální bezpečnost dat a nutíte administrátora, aby nejprve knihy ručně přepsal na jiného uživatele (nebo je smazal), a teprve s "čistým štítem" mu dovolíte smazat daného uživatele.
