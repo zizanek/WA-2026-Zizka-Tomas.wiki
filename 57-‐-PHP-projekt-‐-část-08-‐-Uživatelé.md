@@ -14,13 +14,11 @@ Autentizace je proces **ověření identity**. Aplikace zjišťuje, zda je uživ
 Autorizace nastává vždy až *po* úspěšné autentizaci. Je to proces **ověření/udělení oprávnění**. Aplikace zjišťuje, zda má přihlášený uživatel právo provést konkrétní akci.
 
 * **Jak to funguje:** Aplikace se podívá na roli uživatele (např. běžný čtenář vs. administrátor) nebo na to, komu patří daný záznam. Může běžný uživatel smazat cizí knihu? Nemůže, nemá k tomu *autorizaci*. Může upravit svou vlastní knihu? Ano, k tomu autorizován je.
-* **Příklad z reálného života:** Už jsi v budově (prošel jsi recepcí), ale tvá čipová karta tě pustí jen do tvé kanceláře, nikoliv do serverovny.
+* **Příklad z reálného života:** Už jsme v budově (prošli jsme recepcí), ale naše čipová karta nás pustí jen do naší kanceláře, nikoliv do serverovny.
 
 ---
 
 ## Implementace přihlašování (Část 1: Databáze a Model)
-
-
 
 Abychom mohli v aplikaci rozlišovat uživatele a evidovat, kdo jakou knihu přidal, musíme naši aplikaci naučit pracovat s uživatelskými účty. 
 
@@ -28,17 +26,32 @@ V této první fázi připravíme databázi a vytvoříme vrstvu Modelu, která 
 
 ### Krok 1: Úprava databáze (SQL)
 
-Otevřete si váš databázový nástroj (např. PhpMyAdmin) a nad vaší databází spusťte následující SQL příkazy. 
+Otevřeme si náš databázový nástroj (např. PhpMyAdmin) a nad naší databází spustíme následující SQL příkazy. 
 
 Nejprve vytvoříme zcela novou tabulku `users`:
 
 ```sql
 CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `username` varchar(50) NOT NULL,
+  `username` varchar(50) NOT NULL,       -- Přihlašovací jméno (např. 'tomas99')
   `email` varchar(100) NOT NULL,
-  `password` varchar(255) NOT NULL, -- Zde bude dlouhý hash hesla
+  `password` varchar(255) NOT NULL,      -- Zde bude dlouhý hash hesla
+  `first_name` varchar(50) DEFAULT NULL, -- Křestní jméno (náhrada za 'name')
+  `last_name` varchar(50) DEFAULT NULL,  -- Příjmení (náhrada za 'surname')
+  `nickname` varchar(50) DEFAULT NULL,   -- Zobrazovaná přezdívka
   `created_at` datetime DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
-  UNIQUE KEY `email` (`email`) -- Každý email může být v DB jen jednou
+  UNIQUE KEY `email` (`email`)           -- Každý email může být v DB jen jednou
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+```
+
+Následně musíme upravit naši stávající tabulku books. Vzhledem k tomu, že v ní už máme od začátku připravené sloupce `created_by` a `updated_by`, nemusíme žádný nový sloupec přidávat. Místo toho pouze tyto existující sloupce nastavíme jako **Cizí klíče (Foreign Keys)**, které budou bezpečně odkazovat na ID konkrétního uživatele (toho, kdo knihu do systému přidal, a toho, kdo ji naposledy upravil):
+
+```sql
+-- Vytvoření relací (Cizích klíčů) pro již existující sloupce created_by a updated_by
+ALTER TABLE `books`
+ADD CONSTRAINT `fk_book_created_by` FOREIGN KEY (`created_by`) REFERENCES `users`(`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+ADD CONSTRAINT `fk_book_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+```
+
+Díky nastavení `ON DELETE SET NULL` se stane to, že pokud bys někdy v budoucnu smazal uživatele z databáze, jeho knihy nezmizí s ním (což by mohlo rozbít katalog), ale u jeho knih se do těchto sloupců zapíše prázdná hodnota (NULL).
