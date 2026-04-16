@@ -15,3 +15,9 @@ Zároveň si dáváme obrovský pozor na bezpečnost. Jakýkoliv text, který n�
 <h2><?php echo $book['title']; ?></h2>
 
 <h2><?= htmlspecialchars($book['title']) ?></h2>
+
+## 2. Alternativní syntaxe pro podmínky a cykly
+
+## 3. Skládání šablon (Include / Require)
+
+## 4. Zlaté pravidlo: Co do View NEPATŘÍ!
