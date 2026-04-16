@@ -1,4 +1,4 @@
-# 🎨 PHP v Pohledech (Views): Jak psát čisté šablony
+# PHP v Pohledech (Views): Jak psát čisté šablony
 
 Když píšeme kód v Kontroleru nebo Modelu, tvoříme "mozek" aplikace – pracujeme s objekty, polemi, databází a složitou logikou. Pohledy (Views) mají ale úplně jiný úkol. Jejich jedinou prací je **vzít připravená data a hezky je zobrazit uživateli**.
 
