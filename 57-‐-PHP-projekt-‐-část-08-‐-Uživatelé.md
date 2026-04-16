@@ -78,7 +78,7 @@ Databáze nám nabízí tři hlavní ochranné strategie (chování při smazán
 
 ---
 
-### Krok 2: Vytvoření Modelu uživatele (User.php)
+### Krok 2: Vytvoření Modelu uživatele (`User.php`)
 
 Ve složce `app/models/` vytvořte nový soubor `User.php`.
 
@@ -152,5 +152,16 @@ class User {
 
 Tímto máme připravený naprostý základ. Model `User` využívá vestavěnou PHP funkci `password_hash()`, což je moderní standard (automaticky generuje tzv. "salt (sůl)" a šifruje pomocí algoritmu bcrypt/argon2).
 
+
+---
+
+## Implementace přihlašování (Část 2: AuthController)
+
+Abychom uživatelům umožnili se registrovat a přihlašovat, potřebujeme nový kontroler. Ten přijme data z formulářů, bezpečně je ověří přes náš model `User` a v případě úspěchu vytvoří takzvané "přihlášení" – zapíše ID uživatele do globální paměti (Session).
+
+### Krok 1: Vytvoření AuthControlleru (`AuthController.php`)
+
+Ve složce `app/controllers/` vytvoříme nový soubor **`AuthController.php`**.
+Vložíme do něj celkem 5 metod: dvě pro zobrazení formulářů (registrace/login), dvě pro jejich zpracování a jednu pro odhlášení.
 
 
