@@ -27,20 +27,23 @@ Proto v pohledech používáme takzvanou **alternativní syntaxi**. Místo otev�
 
 **Ukázka s podmínkou (if / else):**
 
+```php
 <?php if (empty($books)): ?>
     <p>V databázi nejsou žádné knihy.</p>
 <?php else: ?>
     <p>Zde je váš seznam knih:</p>
 <?php endif; ?>
-
+```
 
 **Ukázka s cyklem (foreach):**
 
+```php
 <ul>
     <?php foreach ($books as $book): ?>
         <li><?= htmlspecialchars($book['title']) ?></li>
     <?php endforeach; ?>
 </ul>
+```
 
 *Díky tomuto zápisu na první pohled vidíme, kde blok začíná a kde končí, i když je mezi tím spousta HTML značek.*
 
@@ -50,6 +53,7 @@ Abychom neopakovali stejný kód (hlavičku s navigací a patičku) v každém p
 
 V samotném pohledu pak tyto kousky skládáme dohromady pomocí funkce `require_once`. Tím si udržujeme v jednotlivých souborech pouze ten obsah, který je pro danou stránku unikátní.
 
+```php
 <?php require_once '../app/views/layout/header.php'; ?>
 
 <main>
@@ -57,7 +61,7 @@ V samotném pohledu pak tyto kousky skládáme dohromady pomocí funkce `require
     </main>
 
 <?php require_once '../app/views/layout/footer.php'; ?>
-
+```
 
 ## 4. Zlaté pravidlo: Co do View NEPATŘÍ!
 
