@@ -1,0 +1,1 @@
+## Implementace přihlašování (Část 4: Autorizace a vlastnictví)
