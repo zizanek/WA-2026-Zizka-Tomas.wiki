@@ -23,31 +23,45 @@ public function create() {
     require_once '../app/views/books/book_create.php';
 }
 ```
-### 2. Ukládání autora (`created_by`)
+### 2. Ukládání autora (created_by)
 
-Abychom věděli, komu kniha "patří", musíme při ukládání nové knihy předat do modelu **ID aktuálně přihlášeného uživatele**.
+Abychom věděli, komu kniha "patří", musíme při ukládání nové knihy do databáze předat i ID aktuálně přihlášeného uživatele a zapsat ho do připraveného sloupce `created_by`.
 
-V **modelu** `app/models/Book.php` upravíme metodu pro vytvoření:
-
-```php
-public function createBook($title, $author, $description, $imagePath, $userId) {
-    $sql = "INSERT INTO books (title, author, description, image, created_by) 
-            VALUES (:title, :author, :description, :image, :created_by)";
-    $stmt = $this->db->prepare($sql);
-    return $stmt->execute([
-        ':title' => $title,
-        ':author' => $author,
-        ':description' => $description,
-        ':image' => $imagePath,
-        ':created_by' => $userId // ID uživatele ze Session
-    ]);
-}
-```
-
-V **kontroleru** `BookController.php` v metodě store pak toto ID předáme:
+**V modelu `app/models/Book.php` upravíme naši metodu `create`:**
+Přidáme jí na konec nový parametr `$userId` a rozšíříme SQL dotaz.
 
 ```php
-// ... uvnitř metody store ...
-$userId = $_SESSION['user_id'];
-$this->bookModel->createBook($title, $author, $description, $imagePath, $userId);
+    public function create(
+        string $title,
+        string $author,
+        string $category,
+        string $subcategory,
+        int $year,
+        float $price,
+        string $isbn,
+        string $description,
+        string $link,
+        array $images,
+        int $userId // NOVÝ PARAMETR PRO ID UŽIVATELE
+    ): bool {
+        // Přidali jsme created_by do INSERT i VALUES
+        $sql = "INSERT INTO books (title, author, category, subcategory, year, price, isbn, description, link, images, created_by)
+                VALUES (:title, :author, :category, :subcategory, :year, :price, :isbn, :description, :link, :images, :created_by)";
+        
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            ':title' => $title,
+            ':author' => $author,
+            ':category' => $category,
+            ':subcategory' => $subcategory ?: null,
+            ':year' => $year,
+            ':price' => $price,
+            ':isbn' => $isbn,
+            ':description' => $description,
+            ':link' => $link,
+            ':images' => json_encode($images),
+            ':created_by' => $userId // PŘEDÁNÍ ID DO DATABÁZE
+        ]);
+    }
 ```
