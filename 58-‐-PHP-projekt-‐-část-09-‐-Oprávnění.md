@@ -13,7 +13,7 @@ Na začátek metod (např. `create`) přidáme tuto kontrolu:
 
 ```php
 public function create() {
-    // Autorizace: Pokud uživatel není přihlášen, nemá tu co dělat
+    // !!! ZMĚNA: Autorizace: Pokud uživatel není přihlášen, nemá tu co dělat
     if (!isset($_SESSION['user_id'])) {
         $this->addErrorMessage('Pro přidání knihy se musíte nejprve přihlásit.');
         header('Location: ' . BASE_URL . '/index.php?url=auth/login');
@@ -46,9 +46,9 @@ Nejprve upravíme metodu `create` v modelu tak, aby přijímala jeden parametr n
         string $description,
         string $link,
         array $images,
-        int $userId // NOVÝ PARAMETR PRO ID UŽIVATELE
+        int $userId // !!! ZMĚNA: NOVÝ PARAMETR PRO ID UŽIVATELE
     ): bool {
-        // Přidali jsme created_by do INSERT i VALUES
+        // !!! ZMĚNA: Přidali jsme created_by do INSERT i VALUES
         $sql = "INSERT INTO books (title, author, category, subcategory, year, price, isbn, description, link, images, created_by)
                 VALUES (:title, :author, :category, :subcategory, :year, :price, :isbn, :description, :link, :images, :created_by)";
         
@@ -65,7 +65,7 @@ Nejprve upravíme metodu `create` v modelu tak, aby přijímala jeden parametr n
             ':description' => $description,
             ':link' => $link,
             ':images' => json_encode($images),
-            ':created_by' => $userId // PŘEDÁNÍ ID DO DATABÁZE
+            ':created_by' => $userId // !!! ZMĚNA: Předání ID do databáze
         ]);
     }
 ```
@@ -78,7 +78,7 @@ Nyní upravíme metodu `store` v kontroleru.  Musíme zkontrolovat, zda je uživ
 public function store() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
-            // --- ZDE PŘIDÁME KONTROLU PŘIHLÁŠENÍ ---
+            // !!! ZMĚNA: ZDE PŘIDÁME KONTROLU PŘIHLÁŠENÍ ---
             if (!isset($_SESSION['user_id'])) {
                 $this->addErrorMessage('Pro uložení knihy musíte být přihlášeni.');
                 header('Location: ' . BASE_URL . '/index.php?url=auth/login');
@@ -110,7 +110,7 @@ public function store() {
 
             $bookModel = new Book($db);
             
-            // ZDE PŘIDÁME $userId jako poslední argument volání metody
+            // !!! ZMĚNA: ZDE PŘIDÁME $userId jako poslední argument volání metody
             $isSaved = $bookModel->create(
                 $title, $author, $category, $subcategory, 
                 $year, $price, $isbn, $description, $link, $uploadedImages,
