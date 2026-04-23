@@ -308,7 +308,7 @@ Z toho důvodu je nezbytné provést kontrolu oprávnění (autorizaci) přímo 
 
 Operace mazání dat (`DELETE`) je nejcitlivější částí aplikace. V této fázi musíme zajistit, aby proces proběhl podle principu "Vlastní data mohu smazat, cizí nikoliv".
 
----php
+```php
     // 3. Smazání existující knihy
     public function delete($id = null) {
         // 🔒 ZMĚNA: Kontrola autentizace. 
@@ -364,7 +364,7 @@ Operace mazání dat (`DELETE`) je nejcitlivější částí aplikace. V této f
         header('Location: ' . BASE_URL . '/index.php');
         exit;
     }
----
+```
 
 **Co se v kódu změnilo a proč:**
 
