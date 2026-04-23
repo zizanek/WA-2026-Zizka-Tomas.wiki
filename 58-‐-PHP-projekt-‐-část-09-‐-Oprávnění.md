@@ -292,6 +292,16 @@ Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověř
     }
 ```
 
+**Co se v kódu změnilo a proč:**
+
+Tento blok kódu (označený ikonou 🛡️) v metodě update představuje kritický bezpečnostní prvek celé operace.
+
+Potenciální útočník by totiž mohl k odeslání dat využít externí nástroje (například aplikaci Postman nebo vlastní skript v Pythonu) a zaslat HTTP POST požadavek napřímo na endpoint `index.php?url=book/update/15`. Tím by zcela obešel grafické uživatelské rozhraní a prvotní kontrolu prováděnou při generování formuláře v metodě edit.
+
+Z toho důvodu je nezbytné provést kontrolu oprávnění (autorizaci) přímo na úrovni serveru. Tato kontrola musí proběhnout ještě před zpracováním jakýchkoliv dat z pole `$_POST` a striktně před zahájením komunikace s databází za účelem zápisu. Při pokusu o neoprávněnou manipulaci je tak požadavek okamžitě zamítnut a provádění skriptu bezpečně ukončeno.
+
+
+
 
 
 Tímto způsobem jsme "v kontextu tvých souborů" uzavřeli kruh bezpečnosti. Máme:
