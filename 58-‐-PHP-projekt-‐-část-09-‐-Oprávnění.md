@@ -303,6 +303,8 @@ Z toho důvodu je nezbytné provést kontrolu oprávnění (autorizaci) přímo 
 
 #### Úprava metody `delete` v kontroleru `BookController.php`
 
+Operace mazání dat (`DELETE`) je nejcitlivější částí aplikace. V této fázi musíme zajistit, aby proces proběhl podle principu "Vlastní data mohu smazat, cizí nikoliv".
+
 ---
     // 3. Smazání existující knihy
     public function delete($id = null) {
@@ -361,10 +363,21 @@ Z toho důvodu je nezbytné provést kontrolu oprávnění (autorizaci) přímo 
     }
 ---
 
+**Co se v kódu změnilo a proč:**
+
+V metodě `delete()` v `BookControlleru` nyní postupujeme následovně:
+1. **Autentizace (🔒):** Ověříme existenci `user_id` v `$_SESSION`.
+2. **Načtení dat:** Před samotným smazáním musíme z databáze načíst informace o dané knize.
+3. **Autorizace (🛡️):** Porovnáme sloupec `created_by` (ID autora v DB) s aktuálním `user_id` přihlášeného uživatele.
+4. **Exekuce:** Teprve v případě shody těchto ID voláme metodu modelu pro smazání záznamu.
 
 
+**Všimněte si, že kontrola oprávnění probíhá na serveru v Kontroleru. I když v budoucnu v HTML šabloně (Pohledu) skryjeme tlačítko "Smazat" u knih, které uživateli nepatří, tato serverová kontrola musí zůstat jako hlavní bezpečnostní bariéra proti manuálně upraveným požadavkům.**
 
-Tímto způsobem jsme "v kontextu tvých souborů" uzavřeli kruh bezpečnosti. Máme:
+---
+---
+
+Tímto způsobem jsme uzavřeli kruh bezpečnosti. Máme:
 1. **Autentizaci** (Víme, kdo je přihlášen přes `$_SESSION`).
 2. **Identifikaci autora** (Každá kniha má svůj "podpis" v `created_by`).
 3. **Autorizaci** (Kontrolujeme shodu ID uživatele s ID autora před každou citlivou akcí).
