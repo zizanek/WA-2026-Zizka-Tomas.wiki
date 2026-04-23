@@ -25,8 +25,6 @@ public function create() {
 ```
 ### 2. Ukládání autora (created_by)
 
-do databáze předat i ID aktuálně přihlášeného uživatele a zapsat ho do připraveného sloupce `created_by`.
-
 Abychom v databázi evidovali, kdo knihu vložil, musíme ID přihlášeného uživatele předat z kontroleru (ze Session) až do modelu, který provádí SQL dotaz. 
 Do databáze se předá ID aktuálně přihlášeného uživatele a zapíše se do připraveného sloupce `created_by`.
 
@@ -129,3 +127,7 @@ public function store() {
         }
     }
 ```
+
+Tímto jsme zajistili, že:
+1. Pokud by někdo zkusil poslat data na tuhle adresu "napřímo" (třeba přes Postmana nebo upravený formulář) bez přihlášení, server ho zastaví (červená zpráva).
+2. Každá nová kniha bude mít v databázi nesmazatelný podpis svého autora.
