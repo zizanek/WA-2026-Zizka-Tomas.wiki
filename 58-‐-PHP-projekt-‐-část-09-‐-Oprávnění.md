@@ -211,7 +211,7 @@ Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověř
 
 
 ```php
-// 5. Zpracování dat odeslaných z editačního formuláře
+    // 5. Zpracování dat odeslaných z editačního formuláře
     public function update($id = null) {
         // Zabezpečení: Je k dispozici ID a byl odeslán formulář?
         if (!$id) {
@@ -241,7 +241,7 @@ Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověř
             $book = $bookModel->getById($id);
 
             // 🛡️ ZMĚNA: Kontrola vlastnictví (Autorizace) - "Skutečná zeď".
-            // Pokud kniha neexistuje, nebo ID autora nesouhlasí s přihlášeným uživatelem, tvrdě to zastavíme.
+            // Pokud kniha neexistuje, nebo ID autora nesouhlasí s přihlášeným uživatelem, je nutné ukládání přerušit.
             if (!$book || $book['created_by'] !== $_SESSION['user_id']) {
                 $this->addErrorMessage('Nemáte oprávnění ukládat změny u této knihy, protože nejste jejím autorem.');
                 header('Location: ' . BASE_URL . '/index.php');
@@ -290,7 +290,6 @@ Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověř
             $this->addNoticeMessage('Pro úpravu knihy je nutné odeslat formulář.');
         }
     }
-
 ```
 
 
