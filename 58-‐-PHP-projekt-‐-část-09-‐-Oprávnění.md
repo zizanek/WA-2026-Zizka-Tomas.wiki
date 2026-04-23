@@ -70,7 +70,7 @@ Nejprve upravíme metodu `create` v modelu tak, aby přijímala jeden parametr n
     }
 ```
 
-#### Úprava metody `store` v `BookController.php`
+#### Úprava metody `store` v kontroleru `BookController.php`
 
 Nyní upravíme metodu `store` v kontroleru.  Musíme zkontrolovat, zda je uživatel přihlášen, získat jeho ID a poslat ho do výše upravené metody v modelu.
 
@@ -142,5 +142,60 @@ Vrcholem autorizace je pravidlo: "Svou knihu si můžeme upravit, cizí knihu je
 
 V předchozím kroku jsme zajistili, že se u každé knihy ukládá její autor (`created_by`). Nyní tuto informaci využijeme k tomu, abychom omezili práva na úpravu a mazání pouze pro majitele daného záznamu.
 
-#### Úprava metody `edit($id)` v `BookController.php`
+#### Úprava metody `edit($id)` v kontroleru `BookController.php`
+
+Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověřit, zda je uživatel přihlášen a zda mu kniha patří.
+
+```php
+    // 4. Zobrazení formuláře pro úpravu existující knihy
+    public function edit($id = null) {
+        // !!! ZMĚNA: Kontrola, zda je uživatel přihlášen. 
+        // Pokud není, nepustíme ho ani k načítání dat z DB.
+        if (!isset($_SESSION['user_id'])) {
+            $this->addErrorMessage('Pro úpravu knihy se musíte nejprve přihlásit.');
+            header('Location: ' . BASE_URL . '/index.php?url=auth/login');
+            exit;
+        }
+        
+        
+        // Kontrola, zda bylo v URL vůbec předáno nějaké ID
+        if (!$id) {
+            // Vyvolání červené notifikace pro kritickou chybu
+            $this->addErrorMessage('Nebylo zadáno ID knihy k úpravě.');
+            header('Location: ' . BASE_URL . '/index.php');
+            exit;
+        }
+
+        // Načtení potřebných tříd a spojení s databází
+        require_once '../app/models/Database.php';
+        require_once '../app/models/Book.php';
+
+        $database = new Database();
+        $db = $database->getConnection();
+
+        // Získání dat o konkrétní knize
+        $bookModel = new Book($db);
+        $book = $bookModel->getById($id); // Proměnná $book nyní obsahuje asociativní pole dat
+
+        // Bezpečnostní kontrola: Zda kniha s daným ID vůbec existuje
+        if (!$book) {
+            // Pokud knihu někdo mezitím smazal, nebo uživatel zadal do URL neexistující ID
+            $this->addErrorMessage('Požadovaná kniha nebyla v databázi nalezena.');
+            header('Location: ' . BASE_URL . '/index.php');
+            exit;
+        }
+
+        // !!! ZMĚNA: Kontrola vlastnictví (Autorizace).
+        // Ověříme, zda ID přihlášeného uživatele odpovídá ID autora uloženého u knihy.
+        if ($book['created_by'] !== $_SESSION['user_id']) {
+            $this->addErrorMessage('Nemáte oprávnění upravovat tuto knihu, protože nejste jejím autorem.');
+            header('Location: ' . BASE_URL . '/index.php');
+            exit;
+        }
+
+        // Pokud je vše v pořádku, načte se připravený soubor s HTML formulářem pro úpravy.
+        // Šablona bude mít automaticky přístup k proměnné $book.
+        require_once '../app/views/books/book_edit.php';
+    }
+```
 
