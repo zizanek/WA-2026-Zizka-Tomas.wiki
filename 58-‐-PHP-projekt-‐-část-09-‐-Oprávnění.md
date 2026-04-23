@@ -428,6 +428,14 @@ Verze bez Tailwind tříd:
 </td>
 ```
 
+**Jak to funguje:**
+- `isset($_SESSION['user_id'])`: Nejprve zkontrolujeme, zda je vůbec někdo přihlášen. Pokud ne, PHP ani nepokračuje dál a podmínka se nesplní (host uvidí jen Detail).
+
+- `$_SESSION['user_id'] === $book['created_by']`: Pokud uživatel přihlášen je, porovnáme jeho ID s ID autora, které je uložené přímo v datech právě vykreslované knihy.
+
+- Protože se tento kód spouští uvnitř `foreach` cyklu pro každý řádek tabulky zvlášť, může nastat situace, kdy u svých knih uživatel tlačítka vidí, zatímco u cizích vidí pouze tlačítko Detail.
+
+
 ---
 ---
 
