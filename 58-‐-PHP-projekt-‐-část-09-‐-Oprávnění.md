@@ -23,6 +23,9 @@ public function create() {
     require_once '../app/views/books/book_create.php';
 }
 ```
+
+Do dalších metod v kontroleru postupně přidáme tuto logiku také - viz další body této stránky.
+
 ### 2. Ukládání autora (created_by)
 
 Abychom v databázi evidovali, kdo knihu vložil, musíme ID přihlášeného uživatele předat z kontroleru (ze Session) až do modelu, který provádí SQL dotaz. 
