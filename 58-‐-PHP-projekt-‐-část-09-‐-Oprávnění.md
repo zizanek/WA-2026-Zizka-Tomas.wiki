@@ -112,7 +112,7 @@ public function store() {
             $isSaved = $bookModel->create(
                 $title, $author, $category, $subcategory, 
                 $year, $price, $isbn, $description, $link, $uploadedImages,
-                **$userId // PŘEDÁVÁME ID UŽIVATELE**
+                $userId // PŘEDÁVÁME ID UŽIVATELE
             );
 
             // 3. Vyhodnocení výsledku a přesměrování
