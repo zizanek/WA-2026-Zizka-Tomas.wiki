@@ -23,3 +23,31 @@ public function create() {
     require_once '../app/views/books/book_create.php';
 }
 ```
+### 2. Ukládání autora (`created_by`)
+
+Abychom věděli, komu kniha "patří", musíme při ukládání nové knihy předat do modelu **ID aktuálně přihlášeného uživatele**.
+
+V **modelu** `app/models/Book.php` upravíme metodu pro vytvoření:
+
+```php
+public function createBook($title, $author, $description, $imagePath, $userId) {
+    $sql = "INSERT INTO books (title, author, description, image, created_by) 
+            VALUES (:title, :author, :description, :image, :created_by)";
+    $stmt = $this->db->prepare($sql);
+    return $stmt->execute([
+        ':title' => $title,
+        ':author' => $author,
+        ':description' => $description,
+        ':image' => $imagePath,
+        ':created_by' => $userId // ID uživatele ze Session
+    ]);
+}
+```
+
+V **kontroleru** `BookController.php` v metodě store pak toto ID předáme:
+
+```php
+// ... uvnitř metody store ...
+$userId = $_SESSION['user_id'];
+$this->bookModel->createBook($title, $author, $description, $imagePath, $userId);
+```
