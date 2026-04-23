@@ -67,6 +67,7 @@ Nejprve upravíme metodu `create` v modelu tak, aby přijímala jeden parametr n
         ]);
     }
 ```
+#### Úprava metody `store` v `BookController.php`
 
 Nyní upravíme metodu `store` v kontroleru.  Musíme zkontrolovat, zda je uživatel přihlášen, získat jeho ID a poslat ho do výše upravené metody v modelu.
 
@@ -133,3 +134,10 @@ Tímto jsme zajistili, že:
 2. Každá nová kniha bude mít v databázi nesmazatelný podpis svého autora.
 
 ### 3. Kontrola vlastnictví při editaci a mazání
+
+Vrcholem autorizace je pravidlo: "Svou knihu si můžeme upravit, cizí knihu jen prohlížet."
+
+V předchozím kroku jsme zajistili, že se u každé knihy ukládá její autor (`created_by`). Nyní tuto informaci využijeme k tomu, abychom omezili práva na úpravu a mazání pouze pro majitele daného záznamu.
+
+#### Úprava metody `edit($id)` v `BookController.php`
+
