@@ -142,14 +142,14 @@ Vrcholem autorizace je pravidlo: "Svou knihu si můžeme upravit, cizí knihu je
 
 V předchozím kroku jsme zajistili, že se u každé knihy ukládá její autor (`created_by`). Nyní tuto informaci využijeme k tomu, abychom omezili práva na úpravu a mazání pouze pro majitele daného záznamu.
 
-#### Úprava metody `edit($id)` v kontroleru `BookController.php`
+#### Úprava metody `edit` v kontroleru `BookController.php`
 
 Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověřit, zda je uživatel přihlášen a zda mu kniha patří.
 
 ```php
     // 4. Zobrazení formuláře pro úpravu existující knihy
     public function edit($id = null) {
-        // !!! ZMĚNA: Kontrola, zda je uživatel přihlášen. 
+        // 🔒 !!! ZMĚNA: Kontrola, zda je uživatel přihlášen. 
         // Pokud není, nepustíme ho ani k načítání dat z DB.
         if (!isset($_SESSION['user_id'])) {
             $this->addErrorMessage('Pro úpravu knihy se musíte nejprve přihlásit.');
@@ -185,7 +185,7 @@ Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověř
             exit;
         }
 
-        // !!! ZMĚNA: Kontrola vlastnictví (Autorizace).
+        // 🛡️ !!! ZMĚNA: Kontrola vlastnictví (Autorizace).
         // Ověříme, zda ID přihlášeného uživatele odpovídá ID autora uloženého u knihy.
         if ($book['created_by'] !== $_SESSION['user_id']) {
             $this->addErrorMessage('Nemáte oprávnění upravovat tuto knihu, protože nejste jejím autorem.');
@@ -199,3 +199,105 @@ Tato metoda se stará o zobrazení formuláře pro editaci. Musíme v ní ověř
     }
 ```
 
+**Co se v kódu změnilo a proč:**
+1. Blok s ikonou 🔒: Tento test na začátku metody je nezbytný. Bez něj by mohl kdokoliv (i nepřihlášený host) zkusit v prohlížeči zadat adresu např. `index.php?url=book/edit/10` a vidět editační formulář.
+
+2. Blok s ikonou 🛡️: Toto je jádro autorizace. I když je uživatel přihlášen (např. jako "Uživatel A"), nesmí mu systém dovolit upravovat knihy, které vložil "Uživatel B". Porovnáváme tedy hodnotu ze **Session** s hodnotou ze sloupce `created_by` a zjistíme, zda příslušný záznam patří právě přihlášenému uživateli.
+
+#### Úprava metody `update` v kontroleru `BookController.php`
+
+!!! Jelikož kontrola v metodě `edit` chrání pouze zobrazení formuláře, je důležité stejnou kontrolu autorizace provést i v metodě `update`, která data skutečně zapisuje do databáze. Jinak by útočník mohl kontrolu obejít tím, že pošle upravený POST požadavek přímo na server.
+
+
+
+```php
+// 5. Zpracování dat odeslaných z editačního formuláře
+    public function update($id = null) {
+        // Zabezpečení: Je k dispozici ID a byl odeslán formulář?
+        if (!$id) {
+            $this->addErrorMessage('Nebylo zadáno ID knihy k aktualizaci.');
+            header('Location: ' . BASE_URL . '/index.php');
+            exit;
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            
+            // 🔒 ZMĚNA: Kontrola, zda je uživatel vůbec přihlášen.
+            if (!isset($_SESSION['user_id'])) {
+                $this->addErrorMessage('Pro uložení změn se musíte nejprve přihlásit.');
+                header('Location: ' . BASE_URL . '/index.php?url=auth/login');
+                exit;
+            }
+
+            // 🛡️ ZMĚNA: Komunikaci s databází jsme museli přesunout nahoru.
+            // Musíme totiž nejprve zjistit, čí ta kniha vlastně je, než cokoli změníme.
+            require_once '../app/models/Database.php';
+            require_once '../app/models/Book.php';
+
+            $database = new Database();
+            $db = $database->getConnection();
+            $bookModel = new Book($db);
+
+            $book = $bookModel->getById($id);
+
+            // 🛡️ ZMĚNA: Kontrola vlastnictví (Autorizace) - "Skutečná zeď".
+            // Pokud kniha neexistuje, nebo ID autora nesouhlasí s přihlášeným uživatelem, tvrdě to zastavíme.
+            if (!$book || $book['created_by'] !== $_SESSION['user_id']) {
+                $this->addErrorMessage('Nemáte oprávnění ukládat změny u této knihy, protože nejste jejím autorem.');
+                header('Location: ' . BASE_URL . '/index.php');
+                exit;
+            }
+
+            // --- POKUD KONTROLY PROŠLY, POKRAČUJEME VE ZPRACOVÁNÍ DAT ---
+
+            // 1. Získání a očištění textových dat
+            $title = htmlspecialchars($_POST['title'] ?? '');
+            $author = htmlspecialchars($_POST['author'] ?? '');
+            $isbn = htmlspecialchars($_POST['isbn'] ?? '');
+            $category = htmlspecialchars($_POST['category'] ?? '');
+            $subcategory = htmlspecialchars($_POST['subcategory'] ?? '');
+            
+            // Přetypování číselných hodnot
+            $year = (int)($_POST['year'] ?? 0);
+            $price = (float)($_POST['price'] ?? 0);
+            
+            $link = htmlspecialchars($_POST['link'] ?? '');
+            $description = htmlspecialchars($_POST['description'] ?? '');
+
+            // Zavolání metody, která zpracuje soubory v $_FILES
+            $uploadedImages = $this->processImageUploads();
+
+            // 3. Volání updatu nad modelem
+            // (Objekt $bookModel už máme vytvořený nahoře, takže ho jen použijeme)
+            $isUpdated = $bookModel->update(
+                $id, $title, $author, $category, $subcategory, 
+                $year, $price, $isbn, $description, $link, $uploadedImages
+            );
+
+            // 4. Vyhodnocení výsledku a přesměrování
+            if ($isUpdated) {
+                // Vyvolání zelené notifikace o úspěchu
+                $this->addSuccessMessage('Kniha byla úspěšně upravena.');
+                header('Location: ' . BASE_URL . '/index.php');
+                exit;
+            } else {
+                // Vyvolání červené chybové notifikace
+                $this->addErrorMessage('Nastala chyba. Změny se nepodařilo uložit.');
+            }
+            
+        } else {
+            // Pokud by někdo zkusil přistoupit na URL napřímo bez odeslání formuláře (žlutá notifikace)
+            $this->addNoticeMessage('Pro úpravu knihy je nutné odeslat formulář.');
+        }
+    }
+
+```
+
+
+
+Tímto způsobem jsme "v kontextu tvých souborů" uzavřeli kruh bezpečnosti. Máme:
+1. **Autentizaci** (Víme, kdo je přihlášen přes `$_SESSION`).
+2. **Identifikaci autora** (Každá kniha má svůj "podpis" v `created_by`).
+3. **Autorizaci** (Kontrolujeme shodu ID uživatele s ID autora před každou citlivou akcí).
+
+Můžeme se nyní podívat na to, jak tyto informace o autorovi (třeba jeho přezdívku) vytáhnout a zobrazit v **seznamu knih** nebo v **detailu knihy**, aby uživatelé viděli, kdo co přidal?
