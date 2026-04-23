@@ -25,10 +25,14 @@ public function create() {
 ```
 ### 2. Ukládání autora (created_by)
 
-Abychom věděli, komu kniha "patří", musíme při ukládání nové knihy do databáze předat i ID aktuálně přihlášeného uživatele a zapsat ho do připraveného sloupce `created_by`.
+do databáze předat i ID aktuálně přihlášeného uživatele a zapsat ho do připraveného sloupce `created_by`.
+
+Abychom v databázi evidovali, kdo knihu vložil, musíme ID přihlášeného uživatele předat z kontroleru (ze Session) až do modelu, který provádí SQL dotaz. 
+Do databáze se předá ID aktuálně přihlášeného uživatele a zapíše se do připraveného sloupce `created_by`.
+
+Nejprve upravíme metodu `create` v modelu tak, aby přijímala jeden parametr navíc (`$userId`) a ukládala ho do sloupce `created_by`.
 
 **V modelu `app/models/Book.php` upravíme naši metodu `create`:**
-Přidáme jí na konec nový parametr `$userId` a rozšíříme SQL dotaz.
 
 ```php
     public function create(
@@ -66,29 +70,62 @@ Přidáme jí na konec nový parametr `$userId` a rozšíříme SQL dotaz.
     }
 ```
 
-V kontroleru `BookController.php` v metodě `store` pak toto ID předáme:
-Najdeme místo, kde voláme metodu `create` a jako poslední argument jí předáme ID ze Session.
+Nyní upravíme metodu `store` v kontroleru.  Musíme zkontrolovat, zda je uživatel přihlášen, získat jeho ID a poslat ho do výše upravené metody v modelu.
 
 ```php
-    // ... předchozí kód metody store (validace, upload obrázků atd.) ...
+public function store() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            
+            // --- ZDE PŘIDÁME KONTROLU PŘIHLÁŠENÍ ---
+            if (!isset($_SESSION['user_id'])) {
+                $this->addErrorMessage('Pro uložení knihy musíte být přihlášeni.');
+                header('Location: ' . BASE_URL . '/index.php?url=auth/login');
+                exit;
+            }
+            $userId = $_SESSION['user_id'];
+            // ---------------------------------------
 
-    // Získáme ID aktuálně přihlášeného uživatele ze Session
-    $userId = $_SESSION['user_id'];
+            // 1. Získání a očištění textových dat
+            $title = htmlspecialchars($_POST['title'] ?? '');
+            $author = htmlspecialchars($_POST['author'] ?? '');
+            $isbn = htmlspecialchars($_POST['isbn'] ?? '');
+            $category = htmlspecialchars($_POST['category'] ?? '');
+            $subcategory = htmlspecialchars($_POST['subcategory'] ?? '');
+            $year = (int)($_POST['year'] ?? 0);
+            $price = (float)($_POST['price'] ?? 0);
+            $link = htmlspecialchars($_POST['link'] ?? '');
+            $description = htmlspecialchars($_POST['description'] ?? '');
 
-    // Zavoláme metodu create s novým parametrem na konci
-    $success = $this->bookModel->create(
-        $bookDto->title,
-        $bookDto->author,
-        $bookDto->category,
-        $bookDto->subcategory,
-        $bookDto->year,
-        $bookDto->price,
-        $bookDto->isbn,
-        $bookDto->description,
-        $bookDto->link,
-        $uploadedFiles,
-        $userId // PŘEDÁVÁME ID UŽIVATELE
-    );
+            // Zpracování nahraných souborů
+            $uploadedImages = $this->processImageUploads();
 
-    // ... zbytek kódu (přesměrování atd.) ...
+            // 2. Komunikace s databází a modelem
+            require_once '../app/models/Database.php';
+            require_once '../app/models/Book.php';
+
+            $database = new Database();
+            $db = $database->getConnection();
+
+            $bookModel = new Book($db);
+            
+            // ZDE PŘIDÁME $userId jako poslední argument volání metody
+            $isSaved = $bookModel->create(
+                $title, $author, $category, $subcategory, 
+                $year, $price, $isbn, $description, $link, $uploadedImages,
+                **$userId // PŘEDÁVÁME ID UŽIVATELE**
+            );
+
+            // 3. Vyhodnocení výsledku a přesměrování
+            if ($isSaved) {
+                $this->addSuccessMessage('Kniha byla úspěšně uložena.');
+                header('Location: ' . BASE_URL . '/index.php');
+                exit;
+            } else {
+                $this->addErrorMessage('Nepodařilo se uložit knihu do databáze.');
+            }
+            
+        } else {
+            $this->addNoticeMessage('Pro přidání knihy je nutné odeslat formulář.');
+        }
+    }
 ```
