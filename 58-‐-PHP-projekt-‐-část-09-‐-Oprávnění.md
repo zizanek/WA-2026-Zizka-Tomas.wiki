@@ -406,6 +406,28 @@ Nahradíme stávající kód `<td class="px-6 py-4 text-center">...</td>` tímto
                                         </div>
                                     </td>
 ```
+
+Verze bez Tailwind tříd:
+```php
+<td>
+    <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>">Detail</a>
+
+    <?php 
+    /**
+     * AUTORIZAČNÍ LOGIKA
+     * Podmínka kontroluje dvě věci najednou:
+     * 1. Je v Session uloženo ID uživatele? (Je někdo přihlášen?)
+     * 2. Shoduje se ID přihlášeného s ID autora knihy v databázi?
+     */
+    if (isset($_SESSION['user_id']) && $_SESSION['user_id'] === $book['created_by']): 
+    ?>
+        | <a href="<?= BASE_URL ?>/index.php?url=book/edit/<?= $book['id'] ?>">Upravit</a>
+        | <a href="<?= BASE_URL ?>/index.php?url=book/delete/<?= $book['id'] ?>" 
+             onclick="return confirm('Opravdu chcete tuto knihu smazat?')">Smazat</a>
+    <?php endif; ?>
+</td>
+```
+
 ---
 ---
 
