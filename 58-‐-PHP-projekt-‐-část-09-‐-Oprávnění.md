@@ -28,6 +28,8 @@ public function create() {
 Abychom v databázi evidovali, kdo knihu vložil, musíme ID přihlášeného uživatele předat z kontroleru (ze Session) až do modelu, který provádí SQL dotaz. 
 Do databáze se předá ID aktuálně přihlášeného uživatele a zapíše se do připraveného sloupce `created_by`.
 
+#### Úprava metody `create` v modelu `Book.php`
+
 Nejprve upravíme metodu `create` v modelu tak, aby přijímala jeden parametr navíc (`$userId`) a ukládala ho do sloupce `created_by`.
 
 **V modelu `app/models/Book.php` upravíme naši metodu `create`:**
@@ -67,6 +69,7 @@ Nejprve upravíme metodu `create` v modelu tak, aby přijímala jeden parametr n
         ]);
     }
 ```
+
 #### Úprava metody `store` v `BookController.php`
 
 Nyní upravíme metodu `store` v kontroleru.  Musíme zkontrolovat, zda je uživatel přihlášen, získat jeho ID a poslat ho do výše upravené metody v modelu.
