@@ -65,3 +65,30 @@ Přidáme jí na konec nový parametr `$userId` a rozšíříme SQL dotaz.
         ]);
     }
 ```
+
+V kontroleru `BookController.php` v metodě `store` pak toto ID předáme:
+Najdeme místo, kde voláme metodu `create` a jako poslední argument jí předáme ID ze Session.
+
+```php
+    // ... předchozí kód metody store (validace, upload obrázků atd.) ...
+
+    // Získáme ID aktuálně přihlášeného uživatele ze Session
+    $userId = $_SESSION['user_id'];
+
+    // Zavoláme metodu create s novým parametrem na konci
+    $success = $this->bookModel->create(
+        $bookDto->title,
+        $bookDto->author,
+        $bookDto->category,
+        $bookDto->subcategory,
+        $bookDto->year,
+        $bookDto->price,
+        $bookDto->isbn,
+        $bookDto->description,
+        $bookDto->link,
+        $uploadedFiles,
+        $userId // ⬅️ PŘEDÁVÁME ID UŽIVATELE
+    );
+
+    // ... zbytek kódu (přesměrování atd.) ...
+```
