@@ -131,3 +131,5 @@ public function store() {
 Tímto jsme zajistili, že:
 1. Pokud by někdo zkusil poslat data na tuhle adresu "napřímo" (třeba přes Postmana nebo upravený formulář) bez přihlášení, server ho zastaví (červená zpráva).
 2. Každá nová kniha bude mít v databázi nesmazatelný podpis svého autora.
+
+### 3. Kontrola vlastnictví při editaci a mazání
