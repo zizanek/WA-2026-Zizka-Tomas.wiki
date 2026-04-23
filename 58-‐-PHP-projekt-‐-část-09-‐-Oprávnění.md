@@ -377,9 +377,24 @@ V metodě `delete()` v `BookControlleru` nyní postupujeme následovně:
 ---
 ---
 
+## Implementace přihlašování (Část 5: Zobrazení tlačítek podle oprávnění)
+
+Nyní máme aplikaci bezpečně zajištěnou na straně serveru (v Kontroleru). Nikdo nesmaže a neupraví knihu, která mu nepatří. Z pohledu běžného uživatele ale aplikace zatím nevypadá příliš chytře – nepřihlášeným hostům ukazuje tlačítka "Upravit" a "Smazat", i když po kliknutí na ně vyhodí chybovou hlášku.
+
+Z hlediska správného uživatelského zážitku (UX) musíme zajistit, aby uživatel viděl pouze ty akce, ke kterým má skutečně oprávnění.
+
+### Úprava pohledu (`books_list.php`)
+
+Otevřeme si soubor `app/views/books/books_list.php` a najdeme část kódu uvnitř cyklu `foreach`, která vykresluje buňku s tlačítky (Akce).
+
+Tlačítko **"Detail"** ponecháme viditelné pro všechny, protože prohlížet knihy mohou i hosté. Tlačítka **"Upravit"** a **"Smazat"** ale obalíme do PHP podmínky.
+
+Nahradíme stávající kód `<td class="px-6 py-4 text-center">...</td>` tímto upraveným kódem:
+---
+---
+
 Tímto způsobem jsme uzavřeli kruh bezpečnosti. Máme:
 1. **Autentizaci** (Víme, kdo je přihlášen přes `$_SESSION`).
 2. **Identifikaci autora** (Každá kniha má svůj "podpis" v `created_by`).
 3. **Autorizaci** (Kontrolujeme shodu ID uživatele s ID autora před každou citlivou akcí).
 
-Můžeme se nyní podívat na to, jak tyto informace o autorovi (třeba jeho přezdívku) vytáhnout a zobrazit v **seznamu knih** nebo v **detailu knihy**, aby uživatelé viděli, kdo co přidal?
