@@ -7,6 +7,19 @@ Nyní, když máme fungující přihlašování, musíme vyřešit dvě souvisej
 
 ### 1. Zabezpečení metod v BookControlleru
 
-V souboru `app/controllers/BookController.php` musíme u metod, které mění data (create, store, edit, update, delete), zkontrolovat, zda je uživatel přihlášen. Pokud není, přesměrujeme ho na login.
+V souboru `app/controllers/BookController.php` musíme u metod, které mění data (`create`, `store`, `edit`, `update`, `delete`), zkontrolovat, zda je uživatel přihlášen. Pokud není, přesměrujeme ho na login.
 
 Na začátek metod (např. `create`) přidáme tuto kontrolu:
+
+```php
+public function create() {
+    // Autorizace: Pokud uživatel není přihlášen, nemá tu co dělat
+    if (!isset($_SESSION['user_id'])) {
+        $this->addErrorMessage('Pro přidání knihy se musíte nejprve přihlásit.');
+        header('Location: ' . BASE_URL . '/index.php?url=auth/login');
+        exit;
+    }
+    
+    require_once '../app/views/books/book_create.php';
+}
+```
