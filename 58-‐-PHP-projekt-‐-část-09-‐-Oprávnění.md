@@ -87,7 +87,7 @@ Najdeme místo, kde voláme metodu `create` a jako poslední argument jí před�
         $bookDto->description,
         $bookDto->link,
         $uploadedFiles,
-        $userId // ⬅️ PŘEDÁVÁME ID UŽIVATELE
+        $userId // PŘEDÁVÁME ID UŽIVATELE
     );
 
     // ... zbytek kódu (přesměrování atd.) ...
