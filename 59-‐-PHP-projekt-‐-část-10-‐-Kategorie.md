@@ -174,3 +174,6 @@ V `BookController.php` najděme místo, kde načítáme proměnnou `$category `a
             
             // ... zbytek kódu
 ```
+
+Pokud jste parametrům v modelu ponechali datové typy (např. string $category), nezapomeneme je upravit na int $category v metodách `create` a `update` uvnitř `app/models/Book.php`!
+
