@@ -57,3 +57,56 @@ Abychom mohli formuláři předat seznam kategorií pro výběr, potřebujeme je
 Vytvoříme si nový model `Category.php` (nebo můžeme pro zjednodušení přidat metodu do stávajícího `Book.php`, i když z pohledu čistoty architektury je samostatný model lepší).
 
 **`app/models/Category.php`**
+
+```php
+<?php
+
+class Category {
+    private $db;
+
+    public function __construct($db) {
+        $this->db = $db;
+    }
+
+    // Metoda pro získání všech kategorií seřazených podle názvu
+    public function getAllCategories() {
+        $stmt = $this->db->prepare("SELECT * FROM categories ORDER BY name ASC");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+}
+```
+
+### Krok 3: Propojení dat v Kontroleru
+
+Abychom mohli v HTML šabloně formuláře vypsat nabídku kategorií, musíme je nejprve v Kontroleru načíst a předat do View.
+
+Otevřeme `app/controllers/BookController.php` a upravíme metodu `create`, která formulář zobrazuje. Nezapomeneme načíst nový model!
+
+```php
+// Zobrazení formuláře pro přidání knihy
+    public function create() {
+        // Kontrola přihlášení (pokud ji už máte zavedenou)
+        if (!isset($_SESSION['user_id'])) {
+            $this->addErrorMessage('Pro přidání knihy se musíte nejprve přihlásit.');
+            header('Location: ' . BASE_URL . '/index.php?url=auth/login');
+            exit;
+        }
+
+        // 💡 ZMĚNA: Načtení databáze a nového modelu Category
+        require_once '../app/models/Database.php';
+        require_once '../app/models/Category.php';
+
+        $database = new Database();
+        $db = $database->getConnection();
+
+        // 💡 ZMĚNA: Získání seznamu kategorií
+        $categoryModel = new Category($db);
+        $categories = $categoryModel->getAllCategories();
+
+        // V šabloně book_create.php nyní budeme mít k dispozici pole $categories
+        require_once '../app/views/books/book_create.php';
+    }
+```
+
+
