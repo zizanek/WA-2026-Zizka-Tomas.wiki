@@ -158,3 +158,8 @@ Ve formuláři pro úpravu knihy musíme zajistit, aby byla aktuální kategorie
     </select>
 </div>
 ```
+
+### Krok 5: Zpracování dat při ukládání (Metody store a update)
+Protože jsme změnili typ dat, která formulář odesílá (dříve posílal text např. "Beletrie", nyní posílá číslo např. **1**), musíme upravit, jak tato data čteme a validujeme v metodách `store` a `update`.
+
+
