@@ -93,14 +93,14 @@ Otevřeme `app/controllers/BookController.php` a upravíme metodu `create`, kter
             exit;
         }
 
-        // 💡 ZMĚNA: Načtení databáze a nového modelu Category
+        // ZMĚNA: Načtení databáze a nového modelu Category
         require_once '../app/models/Database.php';
         require_once '../app/models/Category.php';
 
         $database = new Database();
         $db = $database->getConnection();
 
-        // 💡 ZMĚNA: Získání seznamu kategorií
+        // ZMĚNA: Získání seznamu kategorií
         $categoryModel = new Category($db);
         $categories = $categoryModel->getAllCategories();
 
