@@ -41,7 +41,6 @@ CREATE TABLE `categories` (
 INSERT INTO `categories` (`name`) VALUES
 ('Beletrie'),
 ('Sci-Fi a Fantasy'),
-('Detektivky a Thrillery'),
 ('Odborná literatura'),
 ('Pro děti a mládež');
 ```
