@@ -1,4 +1,4 @@
-## Výběr kategorie ze seznamu (Select)
+# Implementace předem definovaný kategorií
 
 ## Výběr kategorie ze seznamu (Koncepce a Návrh)
 
@@ -15,3 +15,40 @@ Mohli bychom vytvořit pole (např. jako konstantu v modelu `Book`) s výčtem k
 Mnohem profesionálnější a flexibilnější přístup je vytvořit pro kategorie a podkategorie **samostatné databázové tabulky**. Tím pádem se z nich stávají plnohodnotná data, která může administrátor přidávat, upravovat nebo mazat přímo přes uživatelské rozhraní, aniž by musel sáhnout do zdrojového kódu. My si zvolíme tuto cestu.
 
 _Poznámka: tento tutoriál bude implementovat pouze hlavní kategorii. Sami si následně implementujte podobný postup pro subkategorii._
+
+---
+
+---
+
+## Implementace kategorií přes Databázi
+
+Naše aplikace rozlišuje `category` (např. Beletrie) a `subcategory` (např. Detektivka). To naznačuje, že podkategorie by měla být ideálně vázána na konkrétní hlavní kategorii (abychom v "Odborné literatuře" nenabízeli podkategorii "Fantasy").
+
+Pro dnešní cvičení to ale udržíme jednoduché: vytvoříme jednu tabulku pro Hlavní kategorie a knihy na ni napojíme.
+
+### Krok 1: Vytvoření tabulky a vazby (Úprava v DB)
+
+Potřebujeme novou tabulku `categories`.
+
+```sql
+CREATE TABLE `categories` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- Vložíme si nějaká základní data
+INSERT INTO `categories` (`name`) VALUES
+('Beletrie'),
+('Sci-Fi a Fantasy'),
+('Detektivky a Thrillery'),
+('Odborná literatura'),
+('Pro děti a mládež');
+```
+
+Nyní musíme upravit naši tabulku `books`. Už v ní nebudeme ukládat název kategorie jako text, ale budeme ukládat pouze číselné `ID kategorie` jako cizí klíč (Foreign Key).
+
+1. Otevřete si phpMyAdmin nebo jiný nástroj pro správu DB.
+2. Upravte strukturu tabulky `books`. Změňte sloupec `category` tak, aby to bylo číslo (**INT**). 
+
+
