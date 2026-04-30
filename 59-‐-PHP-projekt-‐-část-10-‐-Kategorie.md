@@ -1,6 +1,6 @@
 # Implementace předem definovaný kategorií
 
-## Výběr kategorie ze seznamu (Koncepce a Návrh)
+## Výběr kategorie ze seznamu (koncepce a návrh)
 
 Doposud jsme do pole Kategorie (a Podkategorie) mohli napsat jakýkoliv text. To ale vede k obrovskému nepořádku v datech (překlepy, různé zápisy stejné věci) a prakticky to znemožňuje spolehlivé filtrování knih. 
 
