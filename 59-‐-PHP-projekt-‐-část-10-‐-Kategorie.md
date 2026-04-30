@@ -109,4 +109,52 @@ Otevřeme `app/controllers/BookController.php` a upravíme metodu `create`, kter
     }
 ```
 
+**Poznámka pro editaci:** Stejnou úpravu musíme provést i v metodě edit(), protože i editační formulář bude potřebovat vykreslit seznam dostupných kategorií. Zde se navíc musí zajistit, aby aktuální kategorie knihy automaticky předvybraná.
 
+### Krok 4: Úprava HTML formuláře (`<select>`)
+
+Nyní se přesuneme do šablony (`app/views/books/book_create.php`).
+
+Najdeme původní textové pole pro kategorii (`<input type="text" name="category"...>`) a nahraďíme ho tagem `<select>`. Pomocí cyklu `foreach` vygenerujeme možnosti (`<option>`) z dat, která nám poslal Kontroler.
+
+```php
+<div>
+    <label for="category">Kategorie *</label>
+    <!-- ZMĚNA: Použití select místo input a iterace přes $categories -->
+    <select id="category" name="category" required>
+        <option value="">-- Vyberte kategorii --</option>
+        
+        <?php foreach ($categories as $cat): ?>
+            <!-- Do value ukládáme ID kategorie (to se odešle do DB), ale uživateli zobrazíme název -->
+            <option value="<?= htmlspecialchars($cat['id']) ?>">
+                <?= htmlspecialchars($cat['name']) ?>
+            </option>
+        <?php endforeach; ?>
+        
+    </select>
+</div>
+```
+
+**Specifikum pro editační formulář (`book_edit.php`)**
+Ve formuláři pro úpravu knihy musíme zajistit, aby byla aktuální kategorie knihy automaticky předvybraná (tzv. atribut `selected`).
+
+```php
+<div>
+    <label for="category">Kategorie *</label>
+    <select id="category" name="category" required>
+        <option value="">-- Vyberte kategorii --</option>
+        
+        <?php foreach ($categories as $cat): ?>
+            <?php 
+            // Zkontrolujeme, zda ID aktuálně vykreslované kategorie odpovídá ID kategorie, kterou má kniha uloženou
+            $isSelected = ($book['category'] == $cat['id']) ? 'selected' : ''; 
+            ?>
+            
+            <option value="<?= htmlspecialchars($cat['id']) ?>" <?= $isSelected ?>>
+                <?= htmlspecialchars($cat['name']) ?>
+            </option>
+        <?php endforeach; ?>
+        
+    </select>
+</div>
+```
