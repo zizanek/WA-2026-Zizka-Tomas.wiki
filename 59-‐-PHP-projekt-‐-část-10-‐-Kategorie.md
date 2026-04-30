@@ -51,4 +51,9 @@ Nyní musíme upravit naši tabulku `books`. Už v ní nebudeme ukládat název 
 1. Otevřete si phpMyAdmin nebo jiný nástroj pro správu DB.
 2. Upravte strukturu tabulky `books`. Změňte sloupec `category` tak, aby to bylo číslo (**INT**). 
 
+### Krok 2: Získání kategorií v Modelu
+Abychom mohli formuláři předat seznam kategorií pro výběr, potřebujeme je načíst z databáze.
 
+Vytvoříme si nový model `Category.php` (nebo můžeme pro zjednodušení přidat metodu do stávajícího `Book.php`, i když z pohledu čistoty architektury je samostatný model lepší).
+
+**`app/models/Category.php`**
