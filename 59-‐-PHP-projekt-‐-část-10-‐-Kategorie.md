@@ -208,3 +208,16 @@ INSERT INTO `subcategories` (`category_id`, `name`) VALUES
 (2, 'Fantasy'),
 (2, 'Cyberpunk');
 ``` 
+
+**Důležité:** Nezapomeňte také v hlavní tabulce books změnit váš původní textový sloupec `subcategory` na číselný typu **INT**), naprosto stejně, jako jste to udělali před chvílí u hlavní kategorie!
+
+### Krok 2 a dále (Váš úkol)
+Zbytek implementace je plně ve vaší režii. Postupujte analogicky jako u hlavních kategorií. Jako checklist vám poslouží tyto body:!
+
+1. Model: Vytvořte logiku pro načtení subkategorií z databáze (`models/Subcategory.php`).
+
+2. Kontroler: V `BookController.php` načtěte subkategorie a pošlete je do šablon v metodách pro vytvoření a editaci (`create` a `edit`).
+
+3. Pohled (View): Upravte HTML formuláře. Nahraďte textový `<input>` za `<select>` a pomocí PHP cyklu vypište subkategorie jako `<option>`. Nezapomeňte ošetřit logiku pro atribut `selected` v editačním formuláři.
+
+4. Zpracování dat: V metodách `store` a `update` správně zachytávejte nové číselné ID subkategorie a přetypujte jej na integer.
