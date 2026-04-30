@@ -159,7 +159,18 @@ Ve formuláři pro úpravu knihy musíme zajistit, aby byla aktuální kategorie
 </div>
 ```
 
-### Krok 5: Zpracování dat při ukládání (Metody store a update)
+### Krok 5: Zpracování dat při ukládání (Metody `store` a `update`)
 Protože jsme změnili typ dat, která formulář odesílá (dříve posílal text např. "Beletrie", nyní posílá číslo např. **1**), musíme upravit, jak tato data čteme a validujeme v metodách `store` a `update`.
 
+V `BookController.php` najděme místo, kde načítáme proměnnou `$category `a změňte její přetypování na číslo (**`int`**):
 
+```php
+            // ... předchozí kód
+            
+            $isbn = htmlspecialchars($_POST['isbn'] ?? '');
+            
+            // 🛡️ ZMĚNA: Kategorie k nám nyní chodí jako číslo (ID z value atributu selectu)
+            $category = (int)($_POST['category'] ?? 0);
+            
+            // ... zbytek kódu
+```
