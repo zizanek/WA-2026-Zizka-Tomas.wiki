@@ -180,4 +180,31 @@ Pokud jste parametrům v modelu ponechali datové typy (např. string $category)
 ---
 
 ## Výběr subkategorie ze seznamu
- 
+
+**Tento úkol studenti dokončí samostatně**.
+
+Nyní, když máme úspěšně implementovaný výběr hlavní kategorie z databáze, čeká vás úkol napojit úplně stejným způsobem i **subkategorie**. 
+
+Zásadní rozdíl je zde ale v databázovém návrhu. Subkategorie musí patřit pod konkrétní hlavní kategorii. Proto při tvorbě nové tabulky zavádíme sloupec pro tzv. **cizí klíč (Foreign Key)**, kterým subkategorii jasně přiřadíme k její nadřazené kategorii.
+
+### Krok 1: Příprava databáze (Nápověda)
+
+Pro urychlení práce zde máte připravený SQL příkaz pro vytvoření správné struktury tabulky pro subkategorie. Všimněte si sloupce `category_id`, který tvoří pevnou vazbu na tabulku `categories`.
+
+```sql
+CREATE TABLE `subcategories` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `category_id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `category_id` (`category_id`),
+  CONSTRAINT `fk_subcategories_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- Příklad vložení dat (čísla v prvním sloupci si upravte podle reálných ID vašich kategorií v DB)
+-- Např. pokud má 'Sci-Fi a Fantasy' ID 2, vložíme k ní tyto subkategorie:
+INSERT INTO `subcategories` (`category_id`, `name`) VALUES
+(2, 'Sci-Fi'),
+(2, 'Fantasy'),
+(2, 'Cyberpunk');
+``` 
