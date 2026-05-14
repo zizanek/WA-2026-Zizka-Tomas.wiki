@@ -1,0 +1,1 @@
+# Uživatel s právy administrátora
