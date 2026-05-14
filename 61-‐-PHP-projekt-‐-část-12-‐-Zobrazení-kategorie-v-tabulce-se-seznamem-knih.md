@@ -70,4 +70,48 @@ Hned pod buňku vypisující autora (`<td>...$book['author']...</td>`) přidáme
 
 _(Tip: Použití ?? 'Nezařazeno' je bezpečnostní pojistka. Pokud by kniha z nějakého důvodu kategorii neměla, PHP nevyhodí chybu, ale vypíše náhradní text.)_
 
-Tímto jsme úspěšně zvládli implementovat **relační vazbu 1:N** a vypsat ji uživatelům. 
+Tímto jsme úspěšně zvládli implementovat **relační vazbu 1:N** a vypsat ji uživatelům.
+
+---
+
+### Proč používáme LEFT JOIN a ne obyčejný JOIN?
+
+Rozdíl mezi různými druhy spojování tabulek (JOIN) bývá na začátku trochu matoucí. Nejlépe se to chápe na konkrétním příkladu. 
+
+Představme si, že máme v databázi následující data:
+
+**Tabulka `categories` (Kategorie):**
+| ID | Název |
+|---|---|
+| 1 | Sci-Fi a Fantasy |
+| 2 | Detektivky |
+
+**Tabulka `books` (Knihy):**
+| Název knihy | category (ID) |
+|---|---|
+| Pán prstenů | 1 |
+| Vražda v Orient expresu | 2 |
+| Můj tajný deník | *NULL (prázdné)* |
+
+*(Všimneme si, že u třetí knihy jsme při ukládání zapomněli vybrat kategorii, takže je prázdná).*
+
+A teď se podívejme, co udělají dva různé přístupy:
+
+#### 1. Obyčejný `JOIN` (tzv. INNER JOIN)
+Při obyčejném JOINu je databáze velmi striktní. Hledá pouze **dokonalé páry**.
+* Vezme *Pána prstenců*, vidí číslo 1, najde kategorii 1 ➡️ **Vypíše ji.**
+* Vezme *Orient expres*, vidí číslo 2, najde kategorii 2 ➡️ **Vypíše ji.**
+* Vezme *Můj tajný deník*, vidí prázdno. Podívá se do kategorií, nic k tomu nenajde. A protože nenašla dokonalý pár, **tuto knihu z výsledku úplně vyhodí!**
+
+*Výsledek na webu:* V seznamu by se objevily jen dvě knihy. "Můj tajný deník" by zmizel, i když v databázi fyzicky existuje.
+
+#### 2. Náš `LEFT JOIN`
+Slovo `LEFT` (levý) říká databázi: *"Tabulka nalevo (v našem dotazu to jsou `books`) je pro mě ta **hlavní**. Chci z ní vypsat úplně VŠECHNY záznamy bez výjimky."*
+
+* Vezme *Pána prstenů*, najde kategorii 1 ➡️ **Vypíše ji.**
+* Vezme *Orient expres*, najde kategorii 2 ➡️ **Vypíše ji.**
+* Vezme *Můj tajný deník*, vidí prázdno. Podívá se do kategorií a nic nenajde. Ale protože ví, že Knihy jsou ta hlavní (levá) tabulka, tak knihu **nevyhodí**. Vypíše ji, a místo názvu kategorie vrátí prázdnou hodnotu (`NULL`).
+
+*Výsledek na webu:* Uživatel uvidí všechny tři knihy. U prvních dvou bude vypsaná kategorie a u té třetí se uplatní naše PHP pojistka a vypíše se náhradní text "Nezařazeno". 
+
+**Shrnutí:** `LEFT JOIN` používáme všude tam, kde chceme vypsat hlavní záznamy (knihy) bez ohledu na to, zda k nim existují doplňková data v jiné tabulce (kategorie). Zabraňujeme tím nechtěnému mizení dat z aplikace. 
