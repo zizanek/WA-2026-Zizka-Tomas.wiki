@@ -24,7 +24,7 @@ Aby aplikace věděla, že přihlášený uživatel je administrátor, musíme t
 Otevřeme `app/controllers/AuthController.php` a najdeme metodu `login()`. V místě, kde ověřujeme heslo a ukládáme `user_id`, přidáme nový kód:
 
 ```php
-// Pokud je heslo správné, uložíme data do Session
+            // Pokud je heslo správné, uložíme data do Session
             if (password_verify($password, $user['password'])) {
                 $_SESSION['user_id'] = $user['id'];
                 
