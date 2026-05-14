@@ -42,7 +42,7 @@ Nyní musíme říct naší "skutečné zdi" na backendu, aby pro administrátor
 
 Otevřeme `app/controllers/BookController.php` a najděme metody `edit`, `update` a `delete`. V každé z těchto metod upravíme bezpečnostní podmínku, která kontroluje vlastnictví.
 
-Původní podmínka vypadala nějak takto:
+Původní podmínka vypadala takto:
 ```php
 if ($book['created_by'] !== $_SESSION['user_id']) { ... }
 ```
