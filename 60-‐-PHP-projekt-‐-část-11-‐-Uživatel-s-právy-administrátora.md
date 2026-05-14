@@ -59,4 +59,25 @@ Upravíme ji tak, aby brala v potaz administrátorský účet. Představíme si 
             exit;
         }
 ```
-_(Tuto úpravu vložte do všech tří metod na místa, kde se kontroluje oprávnění.)_
+_(Tuto úpravu vložíme do všech tří metod na místa, kde se kontroluje oprávnění.)_
+
+### Krok 4: Zobrazení tlačítek v šabloně (`books_list.php`)
+Na závěr musíme upravit uživatelské rozhraní. Administrátor by měl u všech knih vidět tlačítka "Upravit" a "Smazat", i když knihu nevytvořil.
+
+Otevřeme `app/views/books/books_list.php` a upravíme podmínku pro vykreslení tlačítek akcí:
+```php
+<div class="flex justify-center space-x-3 text-sm">
+                                            <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>" class="...">Detail</a>
+                                            
+                                            <?php 
+                                            // 💡 ZMĚNA: Kontrola administrátora pro frontend
+                                            $isAdmin = isset($_SESSION['is_admin']) && $_SESSION['is_admin'] == 1;
+                                            
+                                            // Tlačítka zobrazíme POKUD je autor NEBO je admin
+                                            if (isset($_SESSION['user_id']) && ($_SESSION['user_id'] === $book['created_by'] || $isAdmin)): 
+                                            ?>
+                                                <a href="<?= BASE_URL ?>/index.php?url=book/edit/<?= $book['id'] ?>" class="...">Upravit</a>
+                                                <a href="<?= BASE_URL ?>/index.php?url=book/delete/<?= $book['id'] ?>" onclick="return confirm('Opravdu chcete tuto knihu smazat?')" class="...">Smazat</a>
+                                            <?php endif; ?>
+                                        </div>
+```
