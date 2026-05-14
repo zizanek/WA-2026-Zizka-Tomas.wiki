@@ -21,7 +21,7 @@ Abychom mohli funkci otestovat, najdeme v tabulce users svůj účet a ručně m
 
 Aby aplikace věděla, že přihlášený uživatel je administrátor, musíme tuto informaci při úspěšném přihlášení vytáhnout z databáze a uložit do `$_SESSION`.
 
-Otevřeme `app/controllers/AuthController.php` a najdeme metodu `login()`. V místě, kde ověřujeme heslo a ukládáme `user_id`, přidáme nový kód:
+Otevřeme `app/controllers/AuthController.php` a najdeme metodu `authenticate()`. V místě, kde ověřujeme heslo a ukládáme `user_id`, přidáme nový kód:
 
 ```php
             // Pokud je heslo správné, uložíme data do Session
