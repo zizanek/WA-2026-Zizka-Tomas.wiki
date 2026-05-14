@@ -12,7 +12,7 @@ Protože v tabulce uživatelů aktuálně informaci o roli nemáme, musíme při
 2. Vykonejte následující SQL příkaz, který přidá sloupec `is_admin` a jako výchozí hodnotu nastaví `0` (všichni nově registrovaní budou automaticky běžní uživatelé).
 
 ```sql
-ALTER TABLE `users` ADD `is_admin` TINYINT(1) NOT NULL DEFAULT '0' AFTER `password`;
+ALTER TABLE `users` ADD `is_admin` TINYINT(1) NOT NULL DEFAULT '0';
 ```
 
 Abychom mohli funkci otestovat, najdeme v tabulce users svůj účet a ručně mu změňíme hodnotu `is_admin` na `1`.
