@@ -66,7 +66,7 @@ Na závěr musíme upravit uživatelské rozhraní. Administrátor by měl u vš
 
 Otevřeme `app/views/books/books_list.php` a upravíme podmínku pro vykreslení tlačítek akcí:
 ```php
-<div class="flex justify-center space-x-3 text-sm">
+                                        <div class="flex justify-center space-x-3 text-sm">
                                             <a href="<?= BASE_URL ?>/index.php?url=book/show/<?= $book['id'] ?>" class="...">Detail</a>
                                             
                                             <?php 
