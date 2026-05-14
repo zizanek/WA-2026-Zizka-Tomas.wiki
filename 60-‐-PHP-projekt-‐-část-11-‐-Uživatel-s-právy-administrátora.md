@@ -34,3 +34,6 @@ Otevřeme `app/controllers/AuthController.php` a najdeme metodu `login()`. V mí
                 // ...
 ```
 
+(Poznámka: Abychom otestovali funkčnost, musíme se v aplikaci po této změně odhlásit a znovu přihlásit, aby se do naší Session hodnota `is_admin` načetla z DB.)
+
+### Krok 3: Udělení výjimky v Kontroleru (`BookController.php`)
