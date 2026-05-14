@@ -34,6 +34,29 @@ Otevřeme `app/controllers/AuthController.php` a najdeme metodu `login()`. V mí
                 // ...
 ```
 
-(Poznámka: Abychom otestovali funkčnost, musíme se v aplikaci po této změně odhlásit a znovu přihlásit, aby se do naší Session hodnota `is_admin` načetla z DB.)
+_(Poznámka: Abychom otestovali funkčnost, musíme se v aplikaci po této změně odhlásit a znovu přihlásit, aby se do naší Session hodnota `is_admin` načetla z DB.)_
 
 ### Krok 3: Udělení výjimky v Kontroleru (`BookController.php`)
+
+Nyní musíme říct naší "skutečné zdi" na backendu, aby pro administrátory udělala výjimku.
+
+Otevřeme `app/controllers/BookController.php` a najděme metody `edit`, `update` a `delete`. V každé z těchto metod upravíme bezpečnostní podmínku, která kontroluje vlastnictví.
+
+Původní podmínka vypadala nějak takto:
+```php
+if ($book['created_by'] !== $_SESSION['user_id']) { ... }
+```
+
+Upravíme ji tak, aby brala v potaz administrátorský účet. Představíme si pomocnou proměnnou `$isAdmin`:
+```php
+        // 💡 ZMĚNA: Zjistíme, zda je přihlášený uživatel admin
+        $isAdmin = isset($_SESSION['is_admin']) && $_SESSION['is_admin'] == 1;
+
+        // 🛡️ ZMĚNA: Vyhodíme uživatele POKUD NENÍ autor A ZÁROVEŇ NENÍ admin
+        if ($book['created_by'] !== $_SESSION['user_id'] && !$isAdmin) {
+            $this->addErrorMessage('Nemáte oprávnění upravovat tuto knihu.');
+            header('Location: ' . BASE_URL . '/index.php');
+            exit;
+        }
+```
+_(Tuto úpravu vložte do všech tří metod na místa, kde se kontroluje oprávnění.)_
